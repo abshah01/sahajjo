@@ -1,26 +1,11 @@
 {
-  "name": "dhaka-transit-navigator",
+  "name": "dhaka-transit",
+  "version": "1.0.0",
+  "description": "Dhaka public transport journey planner (bus and metro). Data is partly unverified; see docs/validation-report.md.",
   "private": true,
-  "version": "0.3.0",
-  "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "test": "node --test",
-    "check:data": "node scripts/validate-data.mjs"
+    "test": "node --test tests/planner.test.js tests/mrt-fare.test.js tests/validation.test.js tests/phase2.test.js tests/ui-robustness.test.js",
+    "build": "node tools/build-standalone.js"
   },
-  "dependencies": {
-    "@vitejs/plugin-react": "latest",
-    "vite": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "lucide-react": "latest",
-    "leaflet": "latest",
-    "react-leaflet": "latest"
-  },
-  "devDependencies": {
-    "tailwindcss": "latest",
-    "@tailwindcss/vite": "latest"
-  }
+  "license": "UNLICENSED"
 }

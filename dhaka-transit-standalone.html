@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhaka Transit · ঢাকা পরিবহন</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--ink:#15201d;--mut:#5b6663;--paper:#eef2f1;--line:#d5dedb;--head:#0b4f49;--bus:#0b7a6e;--mrt:#6d4bd6;--walk:#7b8583;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{background:var(--head);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:18px;font-weight:700;margin:0}
+button{font:inherit;cursor:pointer}
+.pill{border:1px solid #ffffff90;background:none;color:#fff;border-radius:999px;padding:6px 14px}
+.pill.on{background:#fff;color:var(--head);font-weight:600}
+.tab{border:1px solid var(--head);background:#fff;color:var(--head);border-radius:999px;padding:6px 14px}
+.tab.on{background:var(--head);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.panel{background:#fff;border-radius:8px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.search{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.ghost{border:1px solid #bcc8c4;background:#fff;border-radius:8px;padding:9px 12px;color:var(--head);font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.ac{position:relative}
+input,select{width:100%;padding:10px 12px;border:1px solid #bcc8c4;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.dd{position:absolute;z-index:999;left:0;right:0;top:100%;background:#fff;border:1px solid #bcc8c4;border-radius:8px;max-height:260px;overflow:auto}
+.dd div{padding:8px 10px;cursor:pointer}
+.dd div:hover{background:var(--paper)}
+.dd small,.mut{color:var(--mut);font-size:12px}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.warn{border-color:var(--warn);color:var(--ink)}
+.warn b{color:var(--warn)}
+#map{height:340px;border-radius:8px;margin-bottom:12px;border:1px solid var(--line)}
+.gh{font-size:16px;font-weight:700;margin:16px 2px 8px}
+.gh small{font-weight:400;color:var(--mut);font-size:13px}
+.opt{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt[data-m=bus]{border-left-color:var(--bus)}
+.opt[data-m=mixed]{border-left:6px double var(--bus)}
+.opt[data-m=metro]{border-left-color:var(--mrt)}
+.opt.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.chips span{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:4px;margin:0 6px 6px 0}
+.chips .k{border-color:var(--head);color:var(--head);font-weight:600}
+.chips .w{border-color:var(--warn);color:var(--warn)}
+.chips .v{border-color:var(--bus);color:var(--bus);font-weight:600}
+.grid{display:grid;grid-template-columns:2.4fr 1.3fr .9fr .9fr 1fr .9fr;gap:12px}
+.c{font-size:14px}
+.big{font-size:18px;font-weight:700}
+.wk{color:var(--mut)}
+.st.hi{background:#e3f4ee;border-radius:6px;padding:4px 6px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+@media(max-width:720px){
+  .search{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .c:first-child{grid-column:1/-1}
+  .grid .c::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚌 Dhaka Transit · ঢাকা পরিবহন</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="pill" id="lang">বাংলা</button>
+    <button class="pill" id="stu">🎓 I am a Student</button>
+  </div>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="finder">Route Finder · রুট খুঁজুন</button>
+    <button class="tab" data-tab="browse">All Routes · সব রুট</button>
+  </div>
+
+  <section id="finder">
+    <div class="panel">
+      <div class="search">
+        <div class="ac">
+          <label>From · কোথা থেকে</label>
+          <input id="fromIn" placeholder="Farmgate / ফার্মগেট" autocomplete="off">
+          <div class="dd" id="fromDd"></div>
+        </div>
+        <button class="ghost" id="swap" title="Swap">⇅</button>
+        <div class="ac">
+          <label>To · কোথায় যাবেন</label>
+          <input id="toIn" placeholder="Motijheel / মতিঝিল" autocomplete="off">
+          <div class="dd" id="toDd"></div>
+        </div>
+      </div>
+      <p class="note" id="stuNote"></p>
+      <p class="note" id="dataNote"></p>
+    </div>
+    <div id="warnings"></div>
+    <div id="map"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="browse" class="hidden">
+    <div class="panel search" style="grid-template-columns:2fr 1fr">
+      <input id="q" placeholder="Bus name, stoppage or corridor · বাস, স্টপেজ, রুট" autocomplete="off">
+      <select id="typeF">
+        <option value="">All bus types</option>
+        <option value="large">Large diesel</option>
+        <option value="mini">Minibus</option>
+        <option value="cng_bus">CNG bus</option>
+      </select>
+    </div>
+    <div class="panel" style="overflow:auto"><table id="tbl"></table></div>
+  </section>
+</main>
+
+<script>
+/* MRT fare lookup. Returns the fare for a station pair from the dataset's
+ * mrtFareBands. Values are UNVERIFIED placeholders until an official DMTCL
+ * station-to-station matrix is loaded (see data.metro.fareStatus). */
+(function (root) {
+  function indexOf(stations, id) {
+    const i = stations.findIndex(s => s.id === id);
+    if (i < 0) throw new Error('Unknown station: ' + id);
+    return i;
+  }
+
+  function mrtFare(data, from, to) {
+    if (from === to) throw new Error('Origin and destination are the same station: ' + from);
+    const gap = Math.abs(indexOf(data.stations, from) - indexOf(data.stations, to));
+    const band = data.mrtFareBands.find(b => gap <= b.maxStops); // bands are sorted ascending
+    if (!band) throw new Error('No fare band covers a gap of ' + gap + ' stations');
+    return band.fare;
+  }
+
+  const api = { mrtFare };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DhakaFare = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Dataset validator. Pure function, no DOM.
+ * validate(data) -> { errors: [...], warnings: [...] }
+ *   errors   = the dataset is invalid. The planner refuses to run (fails closed).
+ *   warnings = the dataset is valid but a record cannot be used (reported, never dropped).
+ * JSON Schema cannot enforce id uniqueness over arrays of objects, so those checks live here. */
+(function (root) {
+  const ROUTE_TYPES = ['large', 'mini', 'cng_bus'];
+  const DIR_STATUS = ['unverified', 'two-way', 'one-way', 'approved'];
+  const DIRS = ['forward', 'reverse'];
+  const rad = x => x * Math.PI / 180;
+  function straightM(a, b) {
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(h));
+  }
+
+  function validate(data) {
+    const errors = [], warnings = [];
+    const err = (code, msg) => errors.push({ code, msg });
+    const warn = (code, msg) => warnings.push({ code, msg });
+    const dupes = list => list.filter((x, i) => list.indexOf(x) !== i);
+
+    const stops = data.stops || [], stations = data.stations || [], routes = data.routes || [], conns = data.connections || [];
+    const stopIds = stops.map(s => s.id), stationIds = stations.map(s => s.id);
+
+    // Ids
+    dupes(stopIds).forEach(id => err('DUP_STOP_ID', `Duplicate stop id ${id}`));
+    dupes(stationIds).forEach(id => err('DUP_STATION_ID', `Duplicate station id ${id}`));
+    dupes([...stopIds, ...stationIds]).forEach(id => err('ID_COLLISION', `Id ${id} is used for both a stop and a station`));
+    dupes(routes.map(r => r.id)).forEach(id => err('DUP_ROUTE_ID', `Duplicate route id ${id}`));
+    dupes(conns.map(c => c.id)).forEach(id => err('DUP_CONNECTION_ID', `Duplicate connection id ${id}`));
+    const stopSet = new Set(stopIds), stationSet = new Set(stationIds);
+    const coords = p => typeof p.lat === 'number' && typeof p.lng === 'number';
+    stops.concat(stations).forEach(p => { if (!coords(p)) err('BAD_COORDS', `${p.id} has no numeric lat/lng`); });
+
+    // Routes
+    routes.forEach(r => {
+      if (!Array.isArray(r.stops) || r.stops.length < 2) err('ROUTE_TOO_SHORT', `Route ${r.id} needs at least 2 stops`);
+      dupes(r.stops || []).forEach(id => err('DUP_STOP_IN_ROUTE', `Route ${r.id} lists stop ${id} more than once`));
+      (r.stops || []).forEach(id => {
+        if (stationSet.has(id)) err('ROUTE_USES_STATION', `Route ${r.id} lists station ${id} as a bus stop`);
+        else if (!stopSet.has(id)) err('MISSING_STOP_REF', `Route ${r.id} references missing stop ${id}`);
+      });
+      if (!ROUTE_TYPES.includes(r.type)) err('BAD_ROUTE_TYPE', `Route ${r.id} has unknown type ${r.type}`);
+      if (!r.operators || !r.operators.length) err('NO_OPERATORS', `Route ${r.id} has no operator list`);
+      if (!r.direction) err('NO_DIRECTION', `Route ${r.id} has no direction record`);
+      else {
+        if (!DIR_STATUS.includes(r.direction.status)) err('BAD_DIRECTION_STATUS', `Route ${r.id} direction status ${r.direction.status}`);
+        const allowed = r.direction.allowed || [];
+        if (!allowed.length || allowed.some(a => !DIRS.includes(a))) err('BAD_DIRECTION_ALLOWED', `Route ${r.id} allowed directions must be a subset of forward, reverse`);
+        if (r.direction.status === 'one-way' && allowed.length !== 1) err('ONE_WAY_MISMATCH', `Route ${r.id} is one-way but allows ${allowed.length} directions`);
+        if (r.direction.status === 'unverified') warn('DIRECTION_UNVERIFIED', `Route ${r.id} direction is unverified; both directions are assumed`);
+      }
+      if (r.status !== 'unverified' && r.status !== 'approved' && r.status !== 'observed') err('BAD_ROUTE_STATUS', `Route ${r.id} status ${r.status}`);
+    });
+
+    // Stop -> station links (the stop.station field)
+    stops.forEach(s => {
+      if (s.station !== undefined) {
+        if (!stationSet.has(s.station)) err('INVALID_STATION_LINK', `Stop ${s.id} links to unknown station ${s.station}`);
+        const c = conns.find(c => c.from === s.id && c.to === s.station);
+        if (!c) err('STATION_LINK_NOT_RECORDED', `Stop ${s.id} has station ${s.station} but no connection record`);
+      }
+    });
+
+    // Connections
+    conns.forEach(c => {
+      if (!stopSet.has(c.from) && !stationSet.has(c.from)) err('MISSING_CONN_FROM', `Connection ${c.id} from unknown place ${c.from}`);
+      if (!stopSet.has(c.to) && !stationSet.has(c.to)) err('MISSING_CONN_TO', `Connection ${c.id} to unknown place ${c.to}`);
+      if (c.from === c.to) err('SELF_CONNECTION', `Connection ${c.id} connects a place to itself`);
+      if (c.type !== 'walk' && c.type !== 'same-place') err('BAD_CONN_TYPE', `Connection ${c.id} type ${c.type}`);
+      const a = [...stops, ...stations].find(p => p.id === c.from), b = [...stops, ...stations].find(p => p.id === c.to);
+      if (a && b && coords(a) && coords(b)) {
+        const m = straightM(a, b);
+        if (c.type === 'same-place' && m >= 5) err('SAME_PLACE_TOO_FAR', `Connection ${c.id} is same-place but ${m.toFixed(0)} m apart`);
+        if (c.type === 'walk' && m < 5) warn('WALK_IS_SAME_PLACE', `Connection ${c.id} is a walk but the places coincide; it should be same-place`);
+      }
+      if (c.verification === 'verified' && !c.source) err('VERIFIED_WITHOUT_SOURCE', `Connection ${c.id} is verified without a source`);
+    });
+
+    // Duplicate places (same name, different id) are allowed but reported.
+    const names = {};
+    [...stations, ...stops].forEach(p => (names[p.en] = (names[p.en] || []).concat(p.id)));
+    Object.entries(names).filter(([, v]) => v.length > 1).forEach(([n, v]) => warn('DUP_NAME', `Name "${n}" is used by ${v.join(', ')}`));
+
+    return { errors, warnings };
+  }
+
+  const api = { validate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DhakaValidate = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Multimodal journey planner (Phase 2). Pure functions, no DOM.
+ *
+ * GRAPH
+ *   Nodes: bus stops and metro stations.
+ *   Lines: bus routes and the metro line. Each line's direction is checked per ride.
+ *   Connections: the ONLY source of walking or same-place links. A connection is
+ *     "same-place" (places coincide, zero walking, a change without walking) or "walk"
+ *     (declared walking link, distance estimated as straight-line x detour, within the walking limit).
+ *     Connections that fail these tests are kept in connectionAudit with a reason. They are never dropped silently.
+ *
+ * JOURNEY VALIDITY (every returned journey satisfies all of these)
+ *   V1  A place is visited at most once.
+ *   V2  A ride never passes the destination without stopping there.
+ *   V3  At least one ride, or a walk of positive distance. A journey made only of a same-place change is never returned.
+ *   V4  No two non-ride legs in a row (a walk and a change cannot follow each other).
+ *   V5  A line is not ridden twice in a row (that is one ride).
+ *   V6  Rides on the same line never share a stop-to-stop segment (R-B), so a line is never re-ridden over the same stretch.
+ *   V7  After riding a line, a walk or change may not reach a place that the same line serves in the
+ *       direction of travel. Staying on the line is always possible, so such a walk is never needed (R-C).
+ *   V8  Walks are within the walking limit. Totals respect the trip-walk, time and ride limits.
+ *   Repeated lines that do not overlap (for example L, then M, then L further along) are allowed.
+ *
+ * RANKING
+ *   Each category ranks every journey independently with its own sort key. Ties are broken by a
+ *   stable signature of the journey, so results do not depend on data order. A journey may win
+ *   several categories and is shown under each one.
+ *
+ * Browser: load after data/fare.js (window.DhakaFare) and data/validate.js (window.DhakaValidate).
+ * Node: require('./fare.js') and require('./validate.js').
+ * All times, walking distances and fares are estimates unless their status says otherwise. */
+(function (root) {
+  const fareLib = typeof require !== 'undefined' ? require('./fare.js') : root.DhakaFare;
+  const validateLib = typeof require !== 'undefined' ? require('./validate.js') : root.DhakaValidate;
+  const SAME_PLACE_M = 5; // places closer than this are the same place
+
+  const rad = x => x * Math.PI / 180;
+  function hav(a, b) { // straight-line metres
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 +
+      Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    return 2 * 6371000 * Math.asin(Math.sqrt(h));
+  }
+  const slice = (ids, i, j) => {
+    const s = ids.slice(Math.min(i, j), Math.max(i, j) + 1);
+    return i > j ? s.reverse() : s;
+  };
+  const segKeys = ids => ids.slice(1).map((id, i) => [ids[i], id].sort().join('|'));
+
+  function createPlanner(data) {
+    const check = validateLib.validate(data);
+    if (check.errors.length) throw new Error('Invalid dataset: ' + check.errors.map(e => e.msg).join('; '));
+
+    const W = data.walking, RK = data.ranking, SP = data.speeds, LIM = data.search;
+
+    // ---- nodes ---------------------------------------------------------------
+    const P = {};
+    data.stations.forEach(s => { P[s.id] = { ...s, kind: 'mrt' }; });
+    data.stops.forEach(s => { P[s.id] = { ...s, kind: 'bus' }; });
+
+    // ---- lines ---------------------------------------------------------------
+    const lines = data.routes.map(r => ({ ...r, mode: 'bus' }));
+    lines.push({
+      id: 'MRT-6', name: { en: 'MRT Line-6', bn: 'এমআরটি লাইন-৬' }, type: 'metro', mode: 'mrt',
+      operators: ['DMTCL'], status: 'unverified',
+      direction: { status: 'unverified', allowed: ['forward', 'reverse'], note: 'Metro line direction assumed both ways; not recorded in data.' },
+      stops: data.stations.map(s => s.id)
+    });
+    const linesAt = {};
+    lines.forEach(l => l.stops.forEach(id => { (linesAt[id] = linesAt[id] || []).push(l); }));
+    const dirOf = (line, a, b) => (line.stops.indexOf(a) < line.stops.indexOf(b) ? 'forward' : 'reverse');
+    const rideAllowed = (line, a, b) => line.direction.allowed.includes(dirOf(line, a, b));
+
+    // ---- connections (the only source of walking and same-place links) ------
+    const edges = {};
+    const connectionAudit = [];
+    const addEdge = (a, b, e) => { (edges[a] = edges[a] || []).push({ from: a, to: b, ...e }); };
+    (data.connections || []).forEach(c => {
+      const straight = hav(P[c.from], P[c.to]);
+      const road = straight * data.meta.detour;
+      let status = 'accepted', reason = null;
+      if (c.type === 'same-place') {
+        if (straight >= SAME_PLACE_M) { status = 'rejected'; reason = `declared same-place but ${Math.round(straight)} m apart`; }
+      } else if (c.type === 'walk') {
+        if (straight < SAME_PLACE_M) { status = 'rejected'; reason = 'declared walk but the places coincide; a same-place connection is needed'; }
+        else if (road > W.maxWalkM) { status = 'rejected'; reason = `estimated walk ${Math.round(road)} m exceeds the ${W.maxWalkM} m limit`; }
+      }
+      connectionAudit.push({
+        id: c.id, from: c.from, to: c.to, type: c.type, straightLineM: Math.round(straight),
+        estWalkM: c.type === 'walk' ? Math.round(road) : 0, status, reason, verification: c.verification
+      });
+      if (status === 'accepted') {
+        const kind = c.type === 'same-place' ? 'transfer' : 'walk';
+        const m = c.type === 'same-place' ? 0 : road;
+        const verified = c.verification === 'verified';
+        addEdge(c.from, c.to, { kind, connId: c.id, m, verified });
+        addEdge(c.to, c.from, { kind, connId: c.id, m, verified });
+      }
+    });
+    const samePlaceNeighbour = (a, b) => (edges[a] || []).some(e => e.to === b && e.kind === 'transfer');
+
+    // ---- legs ----------------------------------------------------------------
+    const rideCache = new Map();
+    function ride(line, a, b) {
+      if (!rideAllowed(line, a, b)) return null;
+      const key = line.id + '|' + a + '|' + b;
+      if (rideCache.has(key)) return rideCache.get(key);
+      const ids = slice(line.stops, line.stops.indexOf(a), line.stops.indexOf(b));
+      const dir = dirOf(line, a, b);
+      let leg;
+      if (line.mode === 'mrt') {
+        leg = {
+          type: 'ride', mode: 'mrt', line: line.id, lineName: line.name, operators: line.operators, ids,
+          stations: ids.length - 1, km: null, fare: fareLib.mrtFare(data, a, b), studentFare: null,
+          minutes: Math.round((ids.length - 1) * SP.metroMinPerStation + SP.metroBoardMin),
+          verified: false, fareStatus: data.metro.fareStatus, direction: dir, directionStatus: line.direction.status
+        };
+      } else {
+        const k = ids.slice(1).reduce((s, id, n) => s + hav(P[ids[n]], P[id]) * data.meta.detour / 1000, 0);
+        const r = data.rates[line.type];
+        const fare = Math.max(r.minFare, Math.round(k * r.perKm));
+        leg = {
+          type: 'ride', mode: 'bus', line: line.id, lineName: line.name, operators: line.operators, ids,
+          km: k, fare, studentFare: Math.max(data.student.minFare, Math.round(fare * data.student.discount)),
+          minutes: Math.round(k / SP.busKmh * 60 + SP.busBoardMin),
+          verified: line.status === 'approved' && r.status === 'approved' && line.direction.status === 'approved',
+          fareStatus: r.status, direction: dir, directionStatus: line.direction.status
+        };
+      }
+      rideCache.set(key, leg);
+      return leg;
+    }
+    const walkLeg = e => ({
+      type: 'walk', mode: 'walk', connId: e.connId, ids: [e.from, e.to], km: null, walkM: Math.round(e.m),
+      fare: 0, studentFare: 0, minutes: Math.round(e.m / 1000 / W.walkKmh * 60), verified: e.verified
+    });
+    const transferLeg = e => ({
+      type: 'transfer', mode: 'transfer', connId: e.connId, ids: [e.from, e.to], km: null, walkM: 0,
+      fare: 0, studentFare: 0, minutes: 0, verified: e.verified
+    });
+
+    // ---- enumeration with validity rules V1–V8 -------------------------------
+    function enumerate(fromId, toId) {
+      const paths = [];
+      let explored = 0, capped = false;
+      const visited = new Set([fromId]);
+      const legs = [];
+      const rideHist = []; // {line, segs} for V6
+
+      function dfs(node, rides, walks, lastKind, rideLine, walkSum, minutes) {
+        if (capped) return;
+        if (++explored > LIM.maxExploredPaths) { capped = true; return; }
+        if (node === toId) { if (legs.length) paths.push(legs.slice()); return; }
+
+        // Walk or same-place change (V4: never two non-ride legs in a row).
+        if (lastKind !== 'nonride') {
+          for (const e of edges[node] || []) {
+            const n = e.to;
+            if (visited.has(n)) continue;
+            if (e.kind === 'walk' && walks >= LIM.maxWalkLegs) continue;
+            if (rideLine && rideAllowed(P_line(rideLine), node, n) && P_line(rideLine).stops.includes(n)) continue; // V7
+            const leg = e.kind === 'walk' ? walkLeg(e) : transferLeg(e);
+            if (walkSum + leg.walkM > LIM.maxTripWalkM) continue;
+            if (minutes + leg.minutes > LIM.maxJourneyMin) continue;
+            visited.add(n); legs.push(leg);
+            dfs(n, rides, walks + (e.kind === 'walk' ? 1 : 0), 'nonride', rideLine, walkSum + leg.walkM, minutes + leg.minutes);
+            legs.pop(); visited.delete(n);
+          }
+        }
+
+        // Ride a line from here.
+        if (rides < LIM.maxRides) {
+          for (const line of linesAt[node] || []) {
+            if (lastKind === 'ride' && line.id === rideLine) continue; // V5
+            for (const n of line.stops) {
+              if (n === node) continue;
+              const r = ride(line, node, n);
+              if (!r) continue;
+              const through = r.ids.slice(1);
+              if (through.some(id => visited.has(id) || (id === toId && id !== n))) continue; // V1, V2
+              const segs = segKeys(r.ids);
+              if (rideHist.some(h => h.line === line.id && segs.some(s => h.segs.includes(s)))) continue; // V6
+              if (minutes + r.minutes > LIM.maxJourneyMin) continue;
+              through.forEach(id => visited.add(id)); legs.push(r); rideHist.push({ line: line.id, segs });
+              dfs(n, rides + 1, walks, 'ride', line.id, walkSum, minutes + r.minutes);
+              legs.pop(); rideHist.pop(); through.forEach(id => visited.delete(id));
+            }
+          }
+        }
+      }
+      const lineById = Object.fromEntries(lines.map(l => [l.id, l]));
+      const P_line = id => lineById[id];
+      dfs(fromId, 0, 0, null, null, 0, 0);
+      return { paths, capped };
+    }
+
+    // ---- journey summaries ---------------------------------------------------
+    function summarise(legs) {
+      const rides = legs.filter(l => l.type === 'ride');
+      const walkLegs = legs.filter(l => l.type === 'walk');
+      const walkM = walkLegs.reduce((s, l) => s + l.walkM, 0);
+      if (!rides.length && walkM === 0) return null; // V3: a zero-distance change is not a journey
+      const minutes = legs.reduce((s, l) => s + l.minutes, 0);
+      const fare = legs.reduce((s, l) => s + l.fare, 0);
+      const studentFare = legs.reduce((s, l) => s + (l.studentFare ?? l.fare), 0);
+      const transfers = Math.max(0, rides.length - 1);
+      const legCount = rides.length + walkLegs.length; // changes at the same place are not counted as legs
+      const ids = [legs[0].ids[0], ...legs.flatMap(l => l.ids.slice(1))];
+      const signature = legs.map(l => `${l.type}:${l.line || l.connId || ''}:${l.ids.join('>')}`).join('|');
+      return {
+        legs, ids, rides: rides.length, transfers, legCount, walkM, walkCount: walkLegs.length,
+        minutes, fare, studentFare, signature,
+        confidence: legs.every(l => l.verified) ? 'verified' : 'estimated',
+        score: minutes + RK.transferPenalty * transfers + RK.walkWeight * (walkMin(walkM)) + RK.fareWeight * fare
+      };
+    }
+    const walkMin = m => Math.round(m / 1000 / W.walkKmh * 60);
+
+    // ---- category rules (each has its own sort key and explanation) ----------
+    const tieBreak = (a, b) => (a.signature < b.signature ? -1 : a.signature > b.signature ? 1 : 0);
+    const RULES = {
+      easiest: {
+        title: { en: 'Easiest', bn: 'সহজ' },
+        rule: { en: 'Fewest ride and walk legs; then least walking; then fewest transfers; then shortest time; then lowest fare.',
+          bn: 'সবচেয়ে কম রাইড ও হাঁটার পর্ব; তারপর কম হাঁটা; তারপর কম বদল; তারপর কম সময়; তারপর কম ভাড়া।' },
+        cmp: (a, b) => a.legCount - b.legCount || a.walkM - b.walkM || a.transfers - b.transfers || a.minutes - b.minutes || a.fare - b.fare
+      },
+      cheapest: {
+        title: { en: 'Cheapest', bn: 'সবচেয়ে সস্তা' },
+        rule: { en: 'Lowest total normal fare; then shortest time; then fewest transfers.', bn: 'সর্বনিম্ন মোট সাধারণ ভাড়া; তারপর কম সময়; তারপর কম বদল।' },
+        cmp: (a, b) => a.fare - b.fare || a.minutes - b.minutes || a.transfers - b.transfers
+      },
+      fastest: {
+        title: { en: 'Fastest', bn: 'সবচেয়ে দ্রুত' },
+        rule: { en: 'Shortest estimated total time; then lowest fare; then fewest transfers. Times are estimates.', bn: 'সর্বনিম্ন আনুমানিক মোট সময়; তারপর কম ভাড়া; তারপর কম বদল। সময় আনুমানিক।' },
+        cmp: (a, b) => a.minutes - b.minutes || a.fare - b.fare || a.transfers - b.transfers
+      },
+      fewestTransfers: {
+        title: { en: 'Fewest transfers', bn: 'সর্বনিম্ন বদল' },
+        rule: { en: 'Fewest changes between rides; then shortest time; then lowest fare.', bn: 'রাইডের মধ্যে সবচেয়ে কম বদল; তারপর কম সময়; তারপর কম ভাড়া।' },
+        cmp: (a, b) => a.transfers - b.transfers || a.minutes - b.minutes || a.fare - b.fare
+      },
+      alternatives: {
+        title: { en: 'Alternative routes', bn: 'বিকল্প পথ' },
+        rule: { en: 'Lowest composite score: time, plus penalties per transfer, per walking minute and per taka of fare. Weights are assumptions (see data/transit.json).',
+          bn: 'সর্বনিম্ন সংমিশ্র স্কোর: সময়, বদল, হাঁটার মিনিট ও ভাড়ার জরিমানা। ওজন অনুমান (data/transit.json দেখুন)।' },
+        cmp: (a, b) => a.score - b.score || a.fare - b.fare
+      }
+    };
+    const ORDER = ['easiest', 'cheapest', 'fastest', 'fewestTransfers'];
+    const TOP_N = 3, ALT_N = 5;
+
+    // ---- public: plan --------------------------------------------------------
+    function plan(fromId, toId) {
+      const empty = { journeys: [], categories: {}, rankings: {}, sections: [], alternatives: [], warnings: [], coverage: null, connectionAudit };
+      const warnings = [];
+      if (!P[fromId] || !P[toId]) {
+        return { ...empty, warnings: [{ key: 'unknownPlace', place: P[fromId] ? toId : fromId }] };
+      }
+      if (fromId === toId) return { ...empty, warnings: [{ key: 'samePlace', place: fromId }] };
+      if (samePlaceNeighbour(fromId, toId)) return { ...empty, warnings: [{ key: 'samePlace', place: fromId }] };
+
+      const acceptedAt = id => (edges[id] || []).length;
+      const coverage = {
+        origin: { lines: (linesAt[fromId] || []).length, links: acceptedAt(fromId) },
+        destination: { lines: (linesAt[toId] || []).length, links: acceptedAt(toId) }
+      };
+      if (!coverage.origin.lines && !coverage.origin.links) warnings.push({ key: 'noCoverage', place: fromId });
+      if (!coverage.destination.lines && !coverage.destination.links) warnings.push({ key: 'noCoverage', place: toId });
+      connectionAudit.filter(c => c.status === 'rejected' && (c.from === fromId || c.to === fromId || c.from === toId || c.to === toId))
+        .forEach(c => warnings.push({ key: 'connectionRejected', place: c.from === fromId || c.to === fromId ? fromId : toId, connId: c.id, reason: c.reason }));
+
+      const { paths, capped } = enumerate(fromId, toId);
+      if (capped) warnings.push({ key: 'searchCapped' });
+      const journeys = paths.map(summarise).filter(Boolean);
+      if (!journeys.length) warnings.push({ key: 'noJourney' });
+
+      const rankings = {};
+      for (const key of ORDER) {
+        const cmp = RULES[key].cmp;
+        rankings[key] = [...journeys].sort((a, b) => cmp(a, b) || tieBreak(a, b)).slice(0, TOP_N);
+      }
+      rankings.alternatives = [...journeys].sort((a, b) => RULES.alternatives.cmp(a, b) || tieBreak(a, b)).slice(0, ALT_N);
+
+      const categories = {};
+      ORDER.forEach(k => { categories[k] = rankings[k][0] || null; });
+
+      const metricsOf = j => ({
+        fare: j.fare, studentFare: j.studentFare, minutes: j.minutes, transfers: j.transfers,
+        walkM: j.walkM, legCount: j.legCount, rides: j.rides, confidence: j.confidence, score: Math.round(j.score)
+      });
+      const sections = ORDER.filter(k => categories[k]).map(k => ({
+        key: k, title: RULES[k].title, rule: RULES[k].rule, journey: categories[k], metrics: metricsOf(categories[k]),
+        runnersUp: rankings[k].slice(1).map((j, i) => ({ rank: i + 2, journey: j, metrics: metricsOf(j) }))
+      }));
+      const alternatives = rankings.alternatives.map((j, i) => ({ rank: i + 1, journey: j, metrics: metricsOf(j) }));
+
+      return {
+        journeys, categories, rankings, sections, alternatives, warnings, coverage, connectionAudit,
+        flags: { cheapest: categories.cheapest, fastest: categories.fastest }
+      };
+    }
+
+    // ---- CNG reference (fare comparison only, never ranked) -----------------
+    function cngReference(fromId, toId) {
+      const k = hav(P[fromId], P[toId]) * data.meta.detour / 1000, m = data.cngMeter;
+      return k <= 2 ? m.first2km : Math.round(m.first2km + (k - 2) * m.perKmAfter);
+    }
+
+    function routeSummary(route) {
+      const k = route.stops.slice(1).reduce((s, id, i) => s + hav(P[route.stops[i]], P[id]) * data.meta.detour / 1000, 0);
+      const r = data.rates[route.type], fare = Math.max(r.minFare, Math.round(k * r.perKm));
+      return { km: k, fare, studentFare: Math.max(data.student.minFare, Math.round(fare * data.student.discount)), status: route.status };
+    }
+
+    return { places: P, plan, routeSummary, cngReference, lines, connectionAudit, RULES: Object.fromEntries(Object.entries(RULES).map(([k, v]) => [k, { title: v.title, rule: v.rule }])) };
+  }
+
+  const api = { createPlanner };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.DhakaPlanner = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>window.DHAKA_DATA = {"meta":{"version":"1.0.0","currency":"BDT","detour":1.25,"status":"DRAFT. Coordinates are approximate (about ±150 m). Operators, stoppage order and distances are illustrative and must be checked against BRTA and Dhaka Nagar Paribahan. MRT fare bands are a placeholder; replace them with DMTCL's official station-to-station matrix.","dataStatus":"All bus data is unverified. No official route, stop, operator, or fare source has been checked. Status values: approved | observed | unverified. Approved means an official approval source is recorded; observed means field-checked with a recorded date and source."},"rates":{"large":{"label":{"en":"Large diesel bus","bn":"বড় ডিজেল বাস"},"perKm":2.42,"minFare":10,"status":"unverified","effectiveFrom":null},"mini":{"label":{"en":"Minibus","bn":"মিনিবাস"},"perKm":2.32,"minFare":8,"status":"unverified","effectiveFrom":null},"cng_bus":{"label":{"en":"CNG bus","bn":"সিএনজি বাস"},"perKm":2.15,"minFare":10,"minFareAssumed":true,"status":"unverified","effectiveFrom":null}},"student":{"discount":0.5,"minFare":5,"minFareAssumed":true,"validHours":"07:00-20:00"},"mrtPassDiscount":0.1,"metro":{"fareStatus":"UNVERIFIED","fareSource":"PLACEHOLDER: distance-band table below. Not an official DMTCL station-to-station matrix. Do not treat these values as official.","checkedOn":"2026-12-05","officialSourcesAttempted":[{"url":"https://dmtcl.gov.bd/site/notices/98bf563e-5dde-438b-b9d9-4fe38f939cce/Fare-Collection-Guidelines-of-Dhaka-Metro-Rail","result":"robots.txt unreadable; page not fetched"},{"url":"https://dmtcl.gov.bd/pages/static-pages/6922e089933eb65569e27764","result":"robots.txt unreadable; page not fetched"},{"url":"https://dmtcl.gov.bd/pages/static-pages/6922e038933eb65569e260f0","result":"robots.txt unreadable; page not fetched"}],"thirdPartyReference":{"url":"https://dhakametrorail.org/files/fare-chart.pdf","useAllowed":"comparison only, not official","result":"Text layer uses a legacy Bangla font encoding and contains rules only (MRT/Rapid Pass 10% per journey; special-needs 15% per journey). No station-to-station table could be extracted. Karwan Bazar and Kamalapur cannot be confirmed from it."},"operationalStations":"16 stations, Uttara North to Motijheel, per Wikipedia 'List of Dhaka Metro Rail stations' (secondary; not official)","notOperational":["Motijheel to Kamalapur extension: BSS (9 Sep 2026) says completion is expected by 31 Dec 2026"],"unresolved":["Official station-to-station matrix","Meaning of asterisks on Karwan Bazar and Mirpur 10 in the secondary list","Official special-needs concession wording"]},"mrtFareBands":[{"maxStops":2,"fare":20},{"maxStops":4,"fare":30},{"maxStops":6,"fare":40},{"maxStops":8,"fare":50},{"maxStops":10,"fare":60},{"maxStops":12,"fare":80},{"maxStops":15,"fare":100}],"cngMeter":{"first2km":40,"perKmAfter":12,"waitingPerMin":2},"stations":[{"id":"UN","en":"Uttara North","bn":"উত্তরা উত্তর","lat":23.8776,"lng":90.3987},{"id":"UC","en":"Uttara Center","bn":"উত্তরা সেন্টার","lat":23.8725,"lng":90.3985},{"id":"US","en":"Uttara South","bn":"উত্তরা দক্ষিণ","lat":23.8672,"lng":90.3938},{"id":"PL","en":"Pallabi","bn":"পল্লবী","lat":23.8272,"lng":90.366},{"id":"M11","en":"Mirpur 11","bn":"মিরপুর-১১","lat":23.8187,"lng":90.3669},{"id":"M10","en":"Mirpur 10","bn":"মিরপুর-১০","lat":23.8069,"lng":90.3685},{"id":"KZ","en":"Kazipara","bn":"কাজীপাড়া","lat":23.7948,"lng":90.3766},{"id":"SW","en":"Shewrapara","bn":"শেওড়াপাড়া","lat":23.7922,"lng":90.3799},{"id":"AG","en":"Agargaon","bn":"আগারগাঁও","lat":23.7786,"lng":90.3823},{"id":"BS","en":"Bijoy Sarani","bn":"বিজয় সরণি","lat":23.7645,"lng":90.388},{"id":"FG","en":"Farmgate","bn":"ফার্মগেট","lat":23.7575,"lng":90.389},{"id":"KBZ","en":"Karwan Bazar","bn":"কারওয়ান বাজার","lat":23.7513,"lng":90.3935},{"id":"SB","en":"Shahbag","bn":"শাহবাগ","lat":23.7389,"lng":90.3958},{"id":"DU","en":"Dhaka University","bn":"ঢাকা বিশ্ববিদ্যালয়","lat":23.733,"lng":90.3968},{"id":"SEC","en":"Secretariat","bn":"সচিবালয়","lat":23.7304,"lng":90.4102},{"id":"MJ","en":"Motijheel","bn":"মতিঝিল","lat":23.733,"lng":90.4175}],"stops":[{"id":"B-UT4","en":"Uttara Sector-4","bn":"উত্তরা সেক্টর-৪","lat":23.8775,"lng":90.3945,"station":"UC","status":"unverified","source":null,"verifiedOn":null},{"id":"B-MP1","en":"Mirpur-1","bn":"মিরপুর-১","lat":23.7948,"lng":90.354,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-MP10","en":"Mirpur-10","bn":"মিরপুর-১০","lat":23.8069,"lng":90.3685,"station":"M10","status":"unverified","source":null,"verifiedOn":null},{"id":"B-GBT","en":"Gabtoli","bn":"গাবতলী","lat":23.779,"lng":90.3496,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-MOH","en":"Mohammadpur","bn":"মোহাম্মদপুর","lat":23.7588,"lng":90.3582,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-AGN","en":"Agargaon","bn":"আগারগাঁও","lat":23.779,"lng":90.3815,"station":"AG","status":"unverified","source":null,"verifiedOn":null},{"id":"B-FG","en":"Farmgate","bn":"ফার্মগেট","lat":23.7575,"lng":90.389,"station":"FG","status":"unverified","source":null,"verifiedOn":null},{"id":"B-KBZ","en":"Karwan Bazar","bn":"কারওয়ান বাজার","lat":23.7513,"lng":90.3935,"station":"KBZ","status":"unverified","source":null,"verifiedOn":null},{"id":"B-SB","en":"Shahbag","bn":"শাহবাগ","lat":23.7389,"lng":90.3958,"station":"SB","status":"unverified","source":null,"verifiedOn":null},{"id":"B-DU","en":"Dhaka University","bn":"ঢাকা বিশ্ববিদ্যালয়","lat":23.733,"lng":90.3968,"station":"DU","status":"unverified","source":null,"verifiedOn":null},{"id":"B-MJ","en":"Motijheel","bn":"মতিঝিল","lat":23.733,"lng":90.4175,"station":"MJ","status":"unverified","source":null,"verifiedOn":null},{"id":"B-SGT","en":"Sadarghat","bn":"সদরঘাট","lat":23.7098,"lng":90.4095,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-KMP","en":"Kamalapur","bn":"কমলাপুর","lat":23.733,"lng":90.426,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-JTB","en":"Jatrabari","bn":"যাত্রাবাড়ী","lat":23.7107,"lng":90.4347,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-BDD","en":"Badda","bn":"বাড্ডা","lat":23.7805,"lng":90.426,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-KRG","en":"Keraniganj","bn":"কেরানীগঞ্জ","lat":23.694,"lng":90.3505,"status":"unverified","source":null,"verifiedOn":null},{"id":"B-AZP","en":"Azimpur","bn":"আজিমপুর","lat":23.7255,"lng":90.3861,"status":"unverified","source":null,"verifiedOn":null}],"routes":[{"id":"R01","name":{"en":"Uttara – Motijheel","bn":"উত্তরা – মতিঝিল"},"type":"large","operators":["Shikor","Victor Classic"],"stops":["B-UT4","B-MP10","B-AGN","B-FG","B-SB","B-MJ"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R02","name":{"en":"Mirpur-1 – Sadarghat","bn":"মিরপুর-১ – সদরঘাট"},"type":"large","operators":["Turag","Projapoti","Poristhan"],"stops":["B-MP1","B-MP10","B-FG","B-SB","B-MJ","B-SGT"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R03","name":{"en":"Gabtoli – Jatrabari","bn":"গাবতলী – যাত্রাবাড়ী"},"type":"large","operators":["Alif","Labbaik"],"stops":["B-GBT","B-MOH","B-FG","B-KBZ","B-KMP","B-JTB"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R04","name":{"en":"Mohammadpur – Motijheel","bn":"মোহাম্মদপুর – মতিঝিল"},"type":"mini","operators":["Thikana","Bikash"],"stops":["B-MOH","B-FG","B-SB","B-MJ"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R05","name":{"en":"Uttara – Azimpur","bn":"উত্তরা – আজিমপুর"},"type":"cng_bus","operators":["Midline"],"stops":["B-UT4","B-AGN","B-FG","B-AZP"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R06","name":{"en":"Keraniganj – Uttara","bn":"কেরানীগঞ্জ – উত্তরা"},"type":"large","operators":["Dhaka Nagar Paribahan"],"stops":["B-KRG","B-SGT","B-MJ","B-FG","B-AGN","B-UT4"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R07","name":{"en":"Mohammadpur – Badda","bn":"মোহাম্মদপুর – বাড্ডা"},"type":"large","operators":["Raida"],"stops":["B-MOH","B-FG","B-MJ","B-KMP","B-BDD"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R08","name":{"en":"Mirpur-10 – Shahbag","bn":"মিরপুর-১০ – শাহবাগ"},"type":"large","operators":["Dhaka Nagar Paribahan"],"stops":["B-MP10","B-AGN","B-FG","B-SB"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R09","name":{"en":"Mirpur-1 – Dhaka University","bn":"মিরপুর-১ – ঢাকা বিশ্ববিদ্যালয়"},"type":"mini","operators":["Labbaik"],"stops":["B-MP1","B-MP10","B-AGN","B-DU"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}},{"id":"R10","name":{"en":"Mirpur-10 – Jatrabari","bn":"মিরপুর-১০ – যাত্রাবাড়ী"},"type":"large","operators":["Bikalpa","Raida"],"stops":["B-MP10","B-FG","B-KBZ","B-KMP","B-JTB"],"status":"unverified","operatorsStatus":"unverified","source":null,"verifiedOn":null,"direction":{"status":"unverified","allowed":["forward","reverse"],"note":"Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."}}],"walking":{"maxWalkM":400,"walkKmh":4.8,"status":"unverified","note":"Walking is used only where an explicit connection record exists. Distance = straight-line x meta.detour (estimate). No pedestrian path is verified.","requiresExplicitConnection":true},"ranking":{"transferPenalty":6,"walkWeight":1.5,"fareWeight":0.1,"status":"assumption","note":"Ranking weights are product assumptions, not measured. Score = minutes + transferPenalty*transfers + walkWeight*walkMinutes + fareWeight*fareBDT. Lower is better."},"speeds":{"status":"assumption","note":"Not measured. Replace with observed or published values before relying on any time estimate.","busKmh":12,"busBoardMin":4,"cngKmh":18,"cngBoardMin":2,"metroMinPerStation":2.5,"metroBoardMin":5},"search":{"status":"assumption","note":"Search limits, not measured. Journeys beyond these limits are never returned.","maxRides":3,"maxWalkLegs":2,"maxTripWalkM":800,"maxJourneyMin":180,"maxExploredPaths":200000},"connections":[{"id":"C-UT4-UC","from":"B-UT4","to":"UC","type":"walk","straightLineM":689,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Walking connection from the stop.station field. Pedestrian access not verified."},{"id":"C-MP10-M10","from":"B-MP10","to":"M10","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."},{"id":"C-AGN-AG","from":"B-AGN","to":"AG","type":"walk","straightLineM":93,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Walking connection from the stop.station field. Pedestrian access not verified."},{"id":"C-FG-FG","from":"B-FG","to":"FG","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."},{"id":"C-KBZ-KBZ","from":"B-KBZ","to":"KBZ","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."},{"id":"C-SB-SB","from":"B-SB","to":"SB","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."},{"id":"C-DU-DU","from":"B-DU","to":"DU","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."},{"id":"C-MJ-MJ","from":"B-MJ","to":"MJ","type":"same-place","straightLineM":0,"verification":"unverified","source":null,"declaredBy":"stop.station field (migrated, Phase 2)","note":"Same coordinates in the dataset. Co-location not yet verified on site."}]};</script>
+<script>
+const $ = id => document.getElementById(id);
+const S = { lang: 'en', stu: false, from: null, to: null, plan: null, shown: [], sel: null };
+const COL = { bus: '#0b7a6e', mrt: '#6d4bd6', walk: '#7b8583' };
+const CATS = [
+  ['easiest', 'Easiest', 'সহজ', 'fewest legs and walking, then transfers'],
+  ['cheapest', 'Cheapest', 'সবচেয়ে সস্তা', 'lowest total fare, then time'],
+  ['fastest', 'Fastest', 'সবচেয়ে দ্রুত', 'shortest estimated time, then fare'],
+  ['fewestTransfers', 'Fewest transfers', 'সর্বনিম্ন বদল', 'fewest changes, then time']
+];
+const WARN = {
+  unknownPlace: ['That place is not in the dataset yet. No journeys can be shown.', 'এই স্থানটি এখনো তথ্যে নেই। যাত্রাপথ দেখানো যাচ্ছে না।'],
+  noCoverage: ['No bus route, metro station or walkable link is recorded for one of these places. Results may be incomplete.', 'এই স্থানের জন্য কোনো বাস রুট, মেট্রো স্টেশন বা হাঁটার সংযোগ নেই। ফল অসম্পূর্ণ হতে পারে।'],
+  noJourney: ['No usable journey was found within the search limits.', 'সীমার মধ্যে কোনো ব্যবহারযোগ্য যাত্রাপথ পাওয়া যায়নি।'],
+  samePlace: ['These two places are the same spot. No journey is needed.', 'এই দুটি স্থান একই জায়গায়। যাত্রার প্রয়োজন নেই।'],
+  connectionRejected: ['A connection near one of these places was rejected. It is listed in the connection audit and was not used.', 'এই স্থানের কাছের একটি সংযোগ বাতিল হয়েছে। এটি সংযোগ নিরীক্ষায় আছে এবং ব্যবহার করা হয়নি।'],
+  searchCapped: ['The search reached its limit, so some options may be missing.', 'অনুসন্ধান সীমায় পৌঁছেছে, কিছু বিকল্প বাদ পড়তে পারে।']
+};
+
+let D, P = {}, planner, map, layer;
+const tx = (en, bn) => S.lang === 'bn' ? bn : en;
+const nameOf = id => tx(P[id].en, P[id].bn);
+const money = v => v == null ? '—' : '৳' + v;
+const path = ids => ids.map(nameOf).join(' → ');
+
+function legHtml(l) {
+  if (l.type === 'walk') return `🚶 ${tx('Walk', 'হাঁটা')} ${path(l.ids)} <span class="wk">· ~${l.walkM} m ${tx('est., path unverified', 'আনুমানিক, পথ যাচাই হয়নি')}</span>`;
+  if (l.type === 'transfer') return `⇄ ${tx('Change at the same place', 'একই স্থানে বদল')}: ${path(l.ids)} <span class="wk">· ${tx('no walking', 'হাঁটা নেই')}</span>`;
+  const dir = l.directionStatus === 'approved' ? '' : ` · <span class="wk">${tx('direction unverified', 'দিক যাচাই হয়নি')}</span>`;
+  if (l.mode === 'mrt') return `🚇 <b>MRT-6</b> ${path(l.ids)} <span class="wk">· ${l.stations} ${tx('stations', 'স্টেশন')}</span>${dir}`;
+  return `🚌 <b>${tx(l.lineName.en, l.lineName.bn)}</b> <span class="wk">${l.line}</span><br>${path(l.ids)} <span class="wk">· ${l.km.toFixed(1)} km est.</span>${dir}`;
+}
+
+function warnText(w) {
+  const base = tx(...WARN[w.key]);
+  return w.key === 'connectionRejected' ? `${base} (${w.connId}: ${w.reason})` : base;
+}
+
+// One card per journey. Every category that wins a journey gets its own card, even if it repeats another.
+function card(j, rankLabel) {
+  S.shown.push(j);
+  const i = S.shown.length - 1;
+  const rides = j.legs.filter(l => l.type === 'ride');
+  const bus = rides.filter(l => l.mode === 'bus'), metro = rides.filter(l => l.mode === 'mrt');
+  const ops = bus.length ? bus.map(l => l.operators.join(', ')).join(' + ') : (metro.length ? 'DMTCL · MRT-6' : '—');
+  const busFare = bus.length ? bus.reduce((s, l) => s + l.fare, 0) : null;
+  const busStu = bus.length ? bus.reduce((s, l) => s + l.studentFare, 0) : null;
+  const metroFare = metro.length ? metro.reduce((s, l) => s + l.fare, 0) : null;
+  const mode = bus.length && metro.length ? 'mixed' : (metro.length ? 'metro' : 'bus');
+  const conf = j.confidence === 'verified'
+    ? `<span class="v">${tx('Verified', 'যাচাই করা')}</span>`
+    : `<span class="w">${tx('Estimated · unverified data', 'আনুমানিক · যাচাই হয়নি')}</span>`;
+  const sum = `${tx('Total', 'মোট')}: ${money(j.fare)} · ${tx('Student', 'শিক্ষার্থী')}: ${money(j.studentFare)} · ${tx('Est. time', 'আনুমানিক সময়')} ~${j.minutes} ${tx('min', 'মিনিট')} · ${j.transfers} ${tx('transfers', 'বদল')} · ${j.walkM} m ${tx('walking (est.)', 'হাঁটা (আনুমানিক)')}`;
+  return `<div class="opt${S.sel === i ? ' sel' : ''}" data-i="${i}" data-m="${mode}">
+  <div class="chips">${rankLabel ? `<span>${rankLabel}</span>` : ''}${conf}</div>
+  <div class="grid">
+    <div class="c" data-l="${tx('Route & stoppages', 'রুট ও স্টপেজ')}">${j.legs.map(legHtml).join('<br>')}</div>
+    <div class="c" data-l="${tx('Bus companies', 'বাস কোম্পানি')}">${ops}${bus.length ? `<br><span class="wk">${tx('unverified', 'যাচাই হয়নি')}</span>` : ''}</div>
+    <div class="c" data-l="${tx('Normal fare', 'সাধারণ ভাড়া')}"><span class="big">${money(busFare)}</span></div>
+    <div class="c st${S.stu ? ' hi' : ''}" data-l="${tx('Student half-pass', 'শিক্ষার্থী অর্ধেক')}"><span class="big">${money(busStu)}</span></div>
+    <div class="c" data-l="${tx('Metro MRT-6', 'মেট্রো MRT-6')}">${metroFare == null ? '—' : `<span class="big">${money(metroFare)}</span><br><span class="wk">${tx('UNVERIFIED', 'যাচাই হয়নি')} · ${tx('with MRT Pass', 'পাস সহ')} ${money(Math.round(metroFare * (1 - D.mrtPassDiscount)))}</span>`}</div>
+    <div class="c" data-l="${tx('CNG meter (ref.)', 'সিএনজি মিটার (তুলনা)')}"><span class="big">${money(S.cngRef)}</span></div>
+  </div>
+  <div class="note">${sum}</div>
+</div>`;
+}
+
+function results() {
+  const el = $('results');
+  if (!D || !planner) { el.innerHTML = `<div class="panel">${tx('Loading the dataset…', 'তথ্য লোড হচ্ছে…')}</div>`; return; }
+  if (!S.from || !S.to) { el.innerHTML = `<div class="panel note">${tx('Choose an origin and a destination.', 'শুরু ও গন্তব্য বেছে নিন।')}</div>`; $('warnings').innerHTML = ''; S.shown = []; return; }
+  if (S.from.id === S.to.id) { el.innerHTML = `<div class="panel">${tx('Origin and destination are the same.', 'শুরু ও গন্তব্য একই।')}</div>`; S.shown = []; return; }
+  const p = S.plan;
+  $('warnings').innerHTML = p.warnings.map(w => `<div class="panel warn"><b>${tx('Note', 'দ্রষ্টব্য')}:</b> ${warnText(w)}</div>`).join('');
+  S.shown = [];
+  if (!p.journeys.length) { el.innerHTML = ''; return; }
+
+  let html = '';
+  for (const sec of p.sections) {
+    html += `<h2 class="gh">${tx(sec.title.en, sec.title.bn)}</h2>`;
+    html += `<div class="note">${tx(sec.rule.en, sec.rule.bn)}</div>`;
+    html += card(sec.journey, tx('Ranked 1st', 'প্রথম'));
+    if (sec.runnersUp.length) {
+      const ru = sec.runnersUp.map(r => `${r.rank}. ~${r.metrics.minutes} min · ${money(r.metrics.fare)} · ${r.metrics.transfers} ${tx('transfers', 'বদল')}`).join(' &nbsp;|&nbsp; ');
+      html += `<div class="note">${tx('Next best', 'পরবর্তী সেরা')}: ${ru}</div>`;
+    }
+  }
+  if (p.alternatives.length) {
+    html += `<h2 class="gh">${tx('Alternative routes', 'বিকল্প পথ')} <small>${tx('ranked by composite score', 'সামগ্রিক স্কোর অনুযায়ী')}</small></h2>`;
+    p.alternatives.forEach(a => { html += card(a.journey, `#${a.rank}`); });
+  }
+  el.innerHTML = html;
+}
+
+function draw(j) {
+  if (!window.L || !map) return;
+  layer.clearLayers();
+  const pts = [];
+  j.legs.forEach(l => {
+    const mode = l.type === 'ride' ? l.mode : 'walk';
+    L.polyline(l.ids.map(id => [P[id].lat, P[id].lng]), {
+      color: COL[mode], weight: 5, opacity: .9, dashArray: l.type === 'walk' ? '2 8' : null
+    }).addTo(layer);
+    l.ids.forEach(id => {
+      pts.push([P[id].lat, P[id].lng]);
+      L.circleMarker([P[id].lat, P[id].lng], { radius: 5, color: '#fff', weight: 2, fillColor: COL[mode], fillOpacity: 1 }).bindTooltip(nameOf(id)).addTo(layer);
+    });
+  });
+  [[S.from, '#16a34a'], [S.to, '#dc2626']].forEach(([p, c]) =>
+    L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 3, fillColor: c, fillOpacity: 1 }).bindTooltip(p.en).addTo(layer));
+  map.invalidateSize();
+  map.fitBounds(pts, { padding: [30, 30] });
+}
+
+function search() {
+  if (!planner) return;
+  if (S.from && S.to && S.from.id !== S.to.id) {
+    S.plan = planner.plan(S.from.id, S.to.id);
+    S.cngRef = planner.cngReference(S.from.id, S.to.id);
+  } else { S.plan = { journeys: [], categories: {}, alternatives: [], warnings: [] }; S.cngRef = null; }
+  S.sel = null;
+  results();
+  const first = S.plan.categories.fastest || S.plan.journeys[0];
+  if (first) { S.sel = S.shown.indexOf(first); if (S.sel < 0) S.sel = null; draw(first); }
+}
+
+function wire(inp, dd, key) {
+  inp.oninput = () => {
+    S[key] = null;
+    const q = inp.value.trim().toLowerCase();
+    dd.innerHTML = q ? Object.values(P).filter(p => (p.en + ' ' + p.bn).toLowerCase().includes(q)).slice(0, 8)
+      .map(p => `<div data-id="${p.id}"><b>${p.en}</b> ${p.bn}<small>${p.kind === 'mrt' ? 'MRT-6' : tx('Bus stop', 'বাস স্টপ')}</small></div>`).join('') : '';
+    results();
+  };
+  dd.onmousedown = e => {
+    const t = e.target.closest('[data-id]'); if (!t) return;
+    const p = P[t.dataset.id];
+    S[key] = p; inp.value = `${p.en} · ${p.bn}`; dd.innerHTML = '';
+    search();
+  };
+  inp.onblur = () => setTimeout(() => dd.innerHTML = '', 150);
+}
+
+function browse() {
+  if (!D) return; // data not loaded yet (see loader at the end)
+  const q = $('q').value.trim().toLowerCase(), tf = $('typeF').value;
+  const rows = D.routes.filter(r => (!tf || r.type === tf) &&
+    [r.name.en, r.name.bn, r.operators.join(' '), ...r.stops.map(id => P[id].en + ' ' + P[id].bn)].join(' ').toLowerCase().includes(q));
+  $('tbl').innerHTML = `<tr><th>${tx('Corridor', 'রুট')}</th><th>${tx('Bus companies', 'বাস কোম্পানি')}</th><th>${tx('Stoppages', 'স্টপেজ')}</th><th>km</th><th>${tx('Normal', 'সাধারণ')}</th><th>${tx('Student', 'শিক্ষার্থী')}</th></tr>` +
+    (rows.map(r => {
+      const s = planner.routeSummary(r);
+      return `<tr><td><b>${tx(r.name.en, r.name.bn)}</b><br><span class="mut">${r.id} · ${D.rates[r.type].label[S.lang]}</span><br><span class="warn" style="color:var(--warn)">${tx('Unverified', 'যাচাই হয়নি')}</span></td><td>${r.operators.join(', ')}<br><span class="mut">${tx('Operators unverified', 'কোম্পানি যাচাই হয়নি')}</span></td><td>${r.stops.map(nameOf).join(' → ')}</td><td>${s.km.toFixed(1)} <span class="mut">est.</span></td><td>${money(s.fare)}</td><td class="st${S.stu ? ' hi' : ''}">${money(s.studentFare)}</td></tr>`;
+    }).join('') || `<tr><td colspan="6">${tx('No matches', 'কিছু পাওয়া যায়নি')}</td></tr>`);
+}
+
+function renderTop() {
+  $('lang').textContent = S.lang === 'en' ? 'বাংলা' : 'English';
+  $('stu').classList.toggle('on', S.stu);
+  $('stu').textContent = S.stu ? tx('🎓 Student fares ON', '🎓 শিক্ষার্থী ভাড়া চালু') : tx('🎓 I am a Student', '🎓 আমি শিক্ষার্থী');
+  const h = new Date().getHours(), open = h >= 7 && h < 20;
+  $('stuNote').textContent = tx(
+    `Student half-pass applies to bus fares with a valid student ID, 7:00 AM–8:00 PM. ${open ? 'Valid now.' : 'Outside these hours right now.'}`,
+    `শিক্ষার্থী অর্ধেক ভাড়া: বৈধ আইডি সহ সকাল ৭টা–রাত ৮টা (শুধু বাস)। ${open ? 'এখন প্রযোজ্য।' : 'এখন প্রযোজ্য নয়।'}`);
+  $('dataNote').textContent = tx(
+    'Bus routes, stoppages, operators and fares are unverified. Times and walking distances are estimates. Metro fares are placeholders.',
+    'বাস রুট, স্টপেজ, কোম্পানি ও ভাড়া যাচাই হয়নি। সময়, হাঁটার দূরত্ব আনুমানিক। মেট্রো ভাড়া অস্থায়ী।');
+}
+
+function initMap() {
+  if (!window.L) return;
+  map = L.map('map').setView([23.77, 90.39], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+
+$('lang').onclick = () => { S.lang = S.lang === 'en' ? 'bn' : 'en'; renderTop(); browse(); results(); };
+$('stu').onclick = () => { S.stu = !S.stu; renderTop(); browse(); results(); };
+$('swap').onclick = () => {
+  [S.from, S.to] = [S.to, S.from];
+  [$('fromIn').value, $('toIn').value] = [$('toIn').value, $('fromIn').value];
+  search();
+};
+$('results').onclick = e => {
+  const c = e.target.closest('[data-i]'); if (!c) return;
+  const j = S.shown[+c.dataset.i];
+  S.sel = +c.dataset.i; results(); draw(j);
+};
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  $('finder').classList.toggle('hidden', b.dataset.tab !== 'finder');
+  $('browse').classList.toggle('hidden', b.dataset.tab !== 'browse');
+  if (map) setTimeout(() => map.invalidateSize(), 50);
+});
+$('q').oninput = browse;
+$('typeF').onchange = browse;
+
+function init(j) {
+  D = j;
+  planner = window.DhakaPlanner.createPlanner(D);
+  P = planner.places;
+  wire($('fromIn'), $('fromDd'), 'from');
+  wire($('toIn'), $('toDd'), 'to');
+  initMap();
+  renderTop(); browse(); results();
+}
+function loadFailed(msg) {
+  $('results').innerHTML = '<div class="panel">' + msg + '</div>';
+}
+if (window.DHAKA_DATA) {
+  init(window.DHAKA_DATA);
+} else if (typeof fetch === 'function') {
+  fetch('data/transit.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(init)
+    .catch(() => loadFailed('Could not load data/transit.json. Open dhaka-transit-standalone.html, which has the data built in, or serve this folder over HTTP, for example: <code>python3 -m http.server</code>'));
+} else {
+  loadFailed('This page needs a browser with fetch, or the standalone build.');
+}
+</script>
+</body>
+</html>

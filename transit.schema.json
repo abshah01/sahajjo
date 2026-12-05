@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DhakaTransitDataset",
+  "type": "object",
+  "required": [
+    "meta",
+    "rates",
+    "student",
+    "mrtPassDiscount",
+    "mrtFareBands",
+    "cngMeter",
+    "stations",
+    "stops",
+    "routes",
+    "connections"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "version",
+        "currency",
+        "detour"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "currency": {
+          "const": "BDT"
+        },
+        "detour": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Multiplier from straight-line to road distance"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    },
+    "rates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "label",
+          "perKm",
+          "minFare"
+        ],
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "perKm": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minFare": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minFareAssumed": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "observed",
+              "unverified"
+            ]
+          },
+          "effectiveFrom": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO date the fare rule took effect, null if unknown"
+          }
+        }
+      }
+    },
+    "student": {
+      "type": "object",
+      "required": [
+        "discount",
+        "minFare"
+      ],
+      "properties": {
+        "discount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "minFare": {
+          "type": "number",
+          "minimum": 0
+        },
+        "validHours": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}-\\d{2}:\\d{2}$"
+        }
+      }
+    },
+    "mrtPassDiscount": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "mrtFareBands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "maxStops",
+          "fare"
+        ],
+        "properties": {
+          "maxStops": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Upper bound of station gap between origin and destination"
+          },
+          "fare": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "cngMeter": {
+      "type": "object",
+      "required": [
+        "first2km",
+        "perKmAfter"
+      ],
+      "properties": {
+        "first2km": {
+          "type": "number"
+        },
+        "perKmAfter": {
+          "type": "number"
+        },
+        "waitingPerMin": {
+          "type": "number"
+        }
+      }
+    },
+    "stations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      }
+    },
+    "stops": {
+      "type": "array",
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/$defs/place"
+          }
+        ],
+        "properties": {
+          "station": {
+            "type": "string",
+            "description": "Id of the nearest MRT station (walkable transfer)"
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "type",
+          "operators",
+          "stops",
+          "status",
+          "direction"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "type": {
+            "enum": [
+              "large",
+              "mini",
+              "cng_bus"
+            ]
+          },
+          "operators": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "stops": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "string",
+              "description": "Must match a stops[].id"
+            },
+            "uniqueItems": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "observed",
+              "unverified"
+            ]
+          },
+          "operatorsStatus": {
+            "type": "string",
+            "enum": [
+              "approved",
+              "observed",
+              "unverified"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "verifiedOn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "object",
+            "required": [
+              "status",
+              "allowed"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "unverified",
+                  "two-way",
+                  "one-way",
+                  "approved"
+                ]
+              },
+              "allowed": {
+                "type": "array",
+                "uniqueItems": true,
+                "minItems": 1,
+                "items": {
+                  "enum": [
+                    "forward",
+                    "reverse"
+                  ]
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "type",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "walk",
+              "same-place"
+            ]
+          },
+          "straightLineM": {
+            "type": "number",
+            "minimum": 0
+          },
+          "verification": {
+            "enum": [
+              "unverified",
+              "observed",
+              "verified"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "declaredBy": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "required": [
+        "en",
+        "bn"
+      ],
+      "properties": {
+        "en": {
+          "type": "string"
+        },
+        "bn": {
+          "type": "string"
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "required": [
+        "id",
+        "en",
+        "bn",
+        "lat",
+        "lng"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$"
+        },
+        "en": {
+          "type": "string"
+        },
+        "bn": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number",
+          "minimum": 23.6,
+          "maximum": 24
+        },
+        "lng": {
+          "type": "number",
+          "minimum": 90.2,
+          "maximum": 90.6
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "approved",
+            "observed",
+            "unverified"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verifiedOn": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

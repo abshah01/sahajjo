@@ -1,1 +1,340 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#0f766e"/><title>Dhaka Transit Navigator</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhaka Transit · ঢাকা পরিবহন</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--ink:#15201d;--mut:#5b6663;--paper:#eef2f1;--line:#d5dedb;--head:#0b4f49;--bus:#0b7a6e;--mrt:#6d4bd6;--walk:#7b8583;--warn:#b45309}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Hind Siliguri",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+header{background:var(--head);color:#fff;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+h1{font-size:18px;font-weight:700;margin:0}
+button{font:inherit;cursor:pointer}
+.pill{border:1px solid #ffffff90;background:none;color:#fff;border-radius:999px;padding:6px 14px}
+.pill.on{background:#fff;color:var(--head);font-weight:600}
+.tab{border:1px solid var(--head);background:#fff;color:var(--head);border-radius:999px;padding:6px 14px}
+.tab.on{background:var(--head);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.panel{background:#fff;border-radius:8px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.search{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.ghost{border:1px solid #bcc8c4;background:#fff;border-radius:8px;padding:9px 12px;color:var(--head);font-size:18px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+.ac{position:relative}
+input,select{width:100%;padding:10px 12px;border:1px solid #bcc8c4;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+.dd{position:absolute;z-index:999;left:0;right:0;top:100%;background:#fff;border:1px solid #bcc8c4;border-radius:8px;max-height:260px;overflow:auto}
+.dd div{padding:8px 10px;cursor:pointer}
+.dd div:hover{background:var(--paper)}
+.dd small,.mut{color:var(--mut);font-size:12px}
+.note{font-size:13px;color:var(--mut);margin:8px 0 0}
+.warn{border-color:var(--warn);color:var(--ink)}
+.warn b{color:var(--warn)}
+#map{height:340px;border-radius:8px;margin-bottom:12px;border:1px solid var(--line)}
+.gh{font-size:16px;font-weight:700;margin:16px 2px 8px}
+.gh small{font-weight:400;color:var(--mut);font-size:13px}
+.opt{background:#fff;border:1px solid var(--line);border-left:6px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.opt[data-m=bus]{border-left-color:var(--bus)}
+.opt[data-m=mixed]{border-left:6px double var(--bus)}
+.opt[data-m=metro]{border-left-color:var(--mrt)}
+.opt.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.chips span{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:4px;margin:0 6px 6px 0}
+.chips .k{border-color:var(--head);color:var(--head);font-weight:600}
+.chips .w{border-color:var(--warn);color:var(--warn)}
+.chips .v{border-color:var(--bus);color:var(--bus);font-weight:600}
+.grid{display:grid;grid-template-columns:2.4fr 1.3fr .9fr .9fr 1fr .9fr;gap:12px}
+.c{font-size:14px}
+.big{font-size:18px;font-weight:700}
+.wk{color:var(--mut)}
+.st.hi{background:#e3f4ee;border-radius:6px;padding:4px 6px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+@media(max-width:720px){
+  .search{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .grid .c:first-child{grid-column:1/-1}
+  .grid .c::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🚌 Dhaka Transit · ঢাকা পরিবহন</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="pill" id="lang">বাংলা</button>
+    <button class="pill" id="stu">🎓 I am a Student</button>
+  </div>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-tab="finder">Route Finder · রুট খুঁজুন</button>
+    <button class="tab" data-tab="browse">All Routes · সব রুট</button>
+  </div>
+
+  <section id="finder">
+    <div class="panel">
+      <div class="search">
+        <div class="ac">
+          <label>From · কোথা থেকে</label>
+          <input id="fromIn" placeholder="Farmgate / ফার্মগেট" autocomplete="off">
+          <div class="dd" id="fromDd"></div>
+        </div>
+        <button class="ghost" id="swap" title="Swap">⇅</button>
+        <div class="ac">
+          <label>To · কোথায় যাবেন</label>
+          <input id="toIn" placeholder="Motijheel / মতিঝিল" autocomplete="off">
+          <div class="dd" id="toDd"></div>
+        </div>
+      </div>
+      <p class="note" id="stuNote"></p>
+      <p class="note" id="dataNote"></p>
+    </div>
+    <div id="warnings"></div>
+    <div id="map"></div>
+    <div id="results"></div>
+  </section>
+
+  <section id="browse" class="hidden">
+    <div class="panel search" style="grid-template-columns:2fr 1fr">
+      <input id="q" placeholder="Bus name, stoppage or corridor · বাস, স্টপেজ, রুট" autocomplete="off">
+      <select id="typeF">
+        <option value="">All bus types</option>
+        <option value="large">Large diesel</option>
+        <option value="mini">Minibus</option>
+        <option value="cng_bus">CNG bus</option>
+      </select>
+    </div>
+    <div class="panel" style="overflow:auto"><table id="tbl"></table></div>
+  </section>
+</main>
+
+<script src="data/fare.js"></script>
+<script src="data/validate.js"></script>
+<script src="data/engine.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const S = { lang: 'en', stu: false, from: null, to: null, plan: null, shown: [], sel: null };
+const COL = { bus: '#0b7a6e', mrt: '#6d4bd6', walk: '#7b8583' };
+const CATS = [
+  ['easiest', 'Easiest', 'সহজ', 'fewest legs and walking, then transfers'],
+  ['cheapest', 'Cheapest', 'সবচেয়ে সস্তা', 'lowest total fare, then time'],
+  ['fastest', 'Fastest', 'সবচেয়ে দ্রুত', 'shortest estimated time, then fare'],
+  ['fewestTransfers', 'Fewest transfers', 'সর্বনিম্ন বদল', 'fewest changes, then time']
+];
+const WARN = {
+  unknownPlace: ['That place is not in the dataset yet. No journeys can be shown.', 'এই স্থানটি এখনো তথ্যে নেই। যাত্রাপথ দেখানো যাচ্ছে না।'],
+  noCoverage: ['No bus route, metro station or walkable link is recorded for one of these places. Results may be incomplete.', 'এই স্থানের জন্য কোনো বাস রুট, মেট্রো স্টেশন বা হাঁটার সংযোগ নেই। ফল অসম্পূর্ণ হতে পারে।'],
+  noJourney: ['No usable journey was found within the search limits.', 'সীমার মধ্যে কোনো ব্যবহারযোগ্য যাত্রাপথ পাওয়া যায়নি।'],
+  samePlace: ['These two places are the same spot. No journey is needed.', 'এই দুটি স্থান একই জায়গায়। যাত্রার প্রয়োজন নেই।'],
+  connectionRejected: ['A connection near one of these places was rejected. It is listed in the connection audit and was not used.', 'এই স্থানের কাছের একটি সংযোগ বাতিল হয়েছে। এটি সংযোগ নিরীক্ষায় আছে এবং ব্যবহার করা হয়নি।'],
+  searchCapped: ['The search reached its limit, so some options may be missing.', 'অনুসন্ধান সীমায় পৌঁছেছে, কিছু বিকল্প বাদ পড়তে পারে।']
+};
+
+let D, P = {}, planner, map, layer;
+const tx = (en, bn) => S.lang === 'bn' ? bn : en;
+const nameOf = id => tx(P[id].en, P[id].bn);
+const money = v => v == null ? '—' : '৳' + v;
+const path = ids => ids.map(nameOf).join(' → ');
+
+function legHtml(l) {
+  if (l.type === 'walk') return `🚶 ${tx('Walk', 'হাঁটা')} ${path(l.ids)} <span class="wk">· ~${l.walkM} m ${tx('est., path unverified', 'আনুমানিক, পথ যাচাই হয়নি')}</span>`;
+  if (l.type === 'transfer') return `⇄ ${tx('Change at the same place', 'একই স্থানে বদল')}: ${path(l.ids)} <span class="wk">· ${tx('no walking', 'হাঁটা নেই')}</span>`;
+  const dir = l.directionStatus === 'approved' ? '' : ` · <span class="wk">${tx('direction unverified', 'দিক যাচাই হয়নি')}</span>`;
+  if (l.mode === 'mrt') return `🚇 <b>MRT-6</b> ${path(l.ids)} <span class="wk">· ${l.stations} ${tx('stations', 'স্টেশন')}</span>${dir}`;
+  return `🚌 <b>${tx(l.lineName.en, l.lineName.bn)}</b> <span class="wk">${l.line}</span><br>${path(l.ids)} <span class="wk">· ${l.km.toFixed(1)} km est.</span>${dir}`;
+}
+
+function warnText(w) {
+  const base = tx(...WARN[w.key]);
+  return w.key === 'connectionRejected' ? `${base} (${w.connId}: ${w.reason})` : base;
+}
+
+// One card per journey. Every category that wins a journey gets its own card, even if it repeats another.
+function card(j, rankLabel) {
+  S.shown.push(j);
+  const i = S.shown.length - 1;
+  const rides = j.legs.filter(l => l.type === 'ride');
+  const bus = rides.filter(l => l.mode === 'bus'), metro = rides.filter(l => l.mode === 'mrt');
+  const ops = bus.length ? bus.map(l => l.operators.join(', ')).join(' + ') : (metro.length ? 'DMTCL · MRT-6' : '—');
+  const busFare = bus.length ? bus.reduce((s, l) => s + l.fare, 0) : null;
+  const busStu = bus.length ? bus.reduce((s, l) => s + l.studentFare, 0) : null;
+  const metroFare = metro.length ? metro.reduce((s, l) => s + l.fare, 0) : null;
+  const mode = bus.length && metro.length ? 'mixed' : (metro.length ? 'metro' : 'bus');
+  const conf = j.confidence === 'verified'
+    ? `<span class="v">${tx('Verified', 'যাচাই করা')}</span>`
+    : `<span class="w">${tx('Estimated · unverified data', 'আনুমানিক · যাচাই হয়নি')}</span>`;
+  const sum = `${tx('Total', 'মোট')}: ${money(j.fare)} · ${tx('Student', 'শিক্ষার্থী')}: ${money(j.studentFare)} · ${tx('Est. time', 'আনুমানিক সময়')} ~${j.minutes} ${tx('min', 'মিনিট')} · ${j.transfers} ${tx('transfers', 'বদল')} · ${j.walkM} m ${tx('walking (est.)', 'হাঁটা (আনুমানিক)')}`;
+  return `<div class="opt${S.sel === i ? ' sel' : ''}" data-i="${i}" data-m="${mode}">
+  <div class="chips">${rankLabel ? `<span>${rankLabel}</span>` : ''}${conf}</div>
+  <div class="grid">
+    <div class="c" data-l="${tx('Route & stoppages', 'রুট ও স্টপেজ')}">${j.legs.map(legHtml).join('<br>')}</div>
+    <div class="c" data-l="${tx('Bus companies', 'বাস কোম্পানি')}">${ops}${bus.length ? `<br><span class="wk">${tx('unverified', 'যাচাই হয়নি')}</span>` : ''}</div>
+    <div class="c" data-l="${tx('Normal fare', 'সাধারণ ভাড়া')}"><span class="big">${money(busFare)}</span></div>
+    <div class="c st${S.stu ? ' hi' : ''}" data-l="${tx('Student half-pass', 'শিক্ষার্থী অর্ধেক')}"><span class="big">${money(busStu)}</span></div>
+    <div class="c" data-l="${tx('Metro MRT-6', 'মেট্রো MRT-6')}">${metroFare == null ? '—' : `<span class="big">${money(metroFare)}</span><br><span class="wk">${tx('UNVERIFIED', 'যাচাই হয়নি')} · ${tx('with MRT Pass', 'পাস সহ')} ${money(Math.round(metroFare * (1 - D.mrtPassDiscount)))}</span>`}</div>
+    <div class="c" data-l="${tx('CNG meter (ref.)', 'সিএনজি মিটার (তুলনা)')}"><span class="big">${money(S.cngRef)}</span></div>
+  </div>
+  <div class="note">${sum}</div>
+</div>`;
+}
+
+function results() {
+  const el = $('results');
+  if (!D || !planner) { el.innerHTML = `<div class="panel">${tx('Loading the dataset…', 'তথ্য লোড হচ্ছে…')}</div>`; return; }
+  if (!S.from || !S.to) { el.innerHTML = `<div class="panel note">${tx('Choose an origin and a destination.', 'শুরু ও গন্তব্য বেছে নিন।')}</div>`; $('warnings').innerHTML = ''; S.shown = []; return; }
+  if (S.from.id === S.to.id) { el.innerHTML = `<div class="panel">${tx('Origin and destination are the same.', 'শুরু ও গন্তব্য একই।')}</div>`; S.shown = []; return; }
+  const p = S.plan;
+  $('warnings').innerHTML = p.warnings.map(w => `<div class="panel warn"><b>${tx('Note', 'দ্রষ্টব্য')}:</b> ${warnText(w)}</div>`).join('');
+  S.shown = [];
+  if (!p.journeys.length) { el.innerHTML = ''; return; }
+
+  let html = '';
+  for (const sec of p.sections) {
+    html += `<h2 class="gh">${tx(sec.title.en, sec.title.bn)}</h2>`;
+    html += `<div class="note">${tx(sec.rule.en, sec.rule.bn)}</div>`;
+    html += card(sec.journey, tx('Ranked 1st', 'প্রথম'));
+    if (sec.runnersUp.length) {
+      const ru = sec.runnersUp.map(r => `${r.rank}. ~${r.metrics.minutes} min · ${money(r.metrics.fare)} · ${r.metrics.transfers} ${tx('transfers', 'বদল')}`).join(' &nbsp;|&nbsp; ');
+      html += `<div class="note">${tx('Next best', 'পরবর্তী সেরা')}: ${ru}</div>`;
+    }
+  }
+  if (p.alternatives.length) {
+    html += `<h2 class="gh">${tx('Alternative routes', 'বিকল্প পথ')} <small>${tx('ranked by composite score', 'সামগ্রিক স্কোর অনুযায়ী')}</small></h2>`;
+    p.alternatives.forEach(a => { html += card(a.journey, `#${a.rank}`); });
+  }
+  el.innerHTML = html;
+}
+
+function draw(j) {
+  if (!window.L || !map) return;
+  layer.clearLayers();
+  const pts = [];
+  j.legs.forEach(l => {
+    const mode = l.type === 'ride' ? l.mode : 'walk';
+    L.polyline(l.ids.map(id => [P[id].lat, P[id].lng]), {
+      color: COL[mode], weight: 5, opacity: .9, dashArray: l.type === 'walk' ? '2 8' : null
+    }).addTo(layer);
+    l.ids.forEach(id => {
+      pts.push([P[id].lat, P[id].lng]);
+      L.circleMarker([P[id].lat, P[id].lng], { radius: 5, color: '#fff', weight: 2, fillColor: COL[mode], fillOpacity: 1 }).bindTooltip(nameOf(id)).addTo(layer);
+    });
+  });
+  [[S.from, '#16a34a'], [S.to, '#dc2626']].forEach(([p, c]) =>
+    L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 3, fillColor: c, fillOpacity: 1 }).bindTooltip(p.en).addTo(layer));
+  map.invalidateSize();
+  map.fitBounds(pts, { padding: [30, 30] });
+}
+
+function search() {
+  if (!planner) return;
+  if (S.from && S.to && S.from.id !== S.to.id) {
+    S.plan = planner.plan(S.from.id, S.to.id);
+    S.cngRef = planner.cngReference(S.from.id, S.to.id);
+  } else { S.plan = { journeys: [], categories: {}, alternatives: [], warnings: [] }; S.cngRef = null; }
+  S.sel = null;
+  results();
+  const first = S.plan.categories.fastest || S.plan.journeys[0];
+  if (first) { S.sel = S.shown.indexOf(first); if (S.sel < 0) S.sel = null; draw(first); }
+}
+
+function wire(inp, dd, key) {
+  inp.oninput = () => {
+    S[key] = null;
+    const q = inp.value.trim().toLowerCase();
+    dd.innerHTML = q ? Object.values(P).filter(p => (p.en + ' ' + p.bn).toLowerCase().includes(q)).slice(0, 8)
+      .map(p => `<div data-id="${p.id}"><b>${p.en}</b> ${p.bn}<small>${p.kind === 'mrt' ? 'MRT-6' : tx('Bus stop', 'বাস স্টপ')}</small></div>`).join('') : '';
+    results();
+  };
+  dd.onmousedown = e => {
+    const t = e.target.closest('[data-id]'); if (!t) return;
+    const p = P[t.dataset.id];
+    S[key] = p; inp.value = `${p.en} · ${p.bn}`; dd.innerHTML = '';
+    search();
+  };
+  inp.onblur = () => setTimeout(() => dd.innerHTML = '', 150);
+}
+
+function browse() {
+  if (!D) return; // data not loaded yet (see loader at the end)
+  const q = $('q').value.trim().toLowerCase(), tf = $('typeF').value;
+  const rows = D.routes.filter(r => (!tf || r.type === tf) &&
+    [r.name.en, r.name.bn, r.operators.join(' '), ...r.stops.map(id => P[id].en + ' ' + P[id].bn)].join(' ').toLowerCase().includes(q));
+  $('tbl').innerHTML = `<tr><th>${tx('Corridor', 'রুট')}</th><th>${tx('Bus companies', 'বাস কোম্পানি')}</th><th>${tx('Stoppages', 'স্টপেজ')}</th><th>km</th><th>${tx('Normal', 'সাধারণ')}</th><th>${tx('Student', 'শিক্ষার্থী')}</th></tr>` +
+    (rows.map(r => {
+      const s = planner.routeSummary(r);
+      return `<tr><td><b>${tx(r.name.en, r.name.bn)}</b><br><span class="mut">${r.id} · ${D.rates[r.type].label[S.lang]}</span><br><span class="warn" style="color:var(--warn)">${tx('Unverified', 'যাচাই হয়নি')}</span></td><td>${r.operators.join(', ')}<br><span class="mut">${tx('Operators unverified', 'কোম্পানি যাচাই হয়নি')}</span></td><td>${r.stops.map(nameOf).join(' → ')}</td><td>${s.km.toFixed(1)} <span class="mut">est.</span></td><td>${money(s.fare)}</td><td class="st${S.stu ? ' hi' : ''}">${money(s.studentFare)}</td></tr>`;
+    }).join('') || `<tr><td colspan="6">${tx('No matches', 'কিছু পাওয়া যায়নি')}</td></tr>`);
+}
+
+function renderTop() {
+  $('lang').textContent = S.lang === 'en' ? 'বাংলা' : 'English';
+  $('stu').classList.toggle('on', S.stu);
+  $('stu').textContent = S.stu ? tx('🎓 Student fares ON', '🎓 শিক্ষার্থী ভাড়া চালু') : tx('🎓 I am a Student', '🎓 আমি শিক্ষার্থী');
+  const h = new Date().getHours(), open = h >= 7 && h < 20;
+  $('stuNote').textContent = tx(
+    `Student half-pass applies to bus fares with a valid student ID, 7:00 AM–8:00 PM. ${open ? 'Valid now.' : 'Outside these hours right now.'}`,
+    `শিক্ষার্থী অর্ধেক ভাড়া: বৈধ আইডি সহ সকাল ৭টা–রাত ৮টা (শুধু বাস)। ${open ? 'এখন প্রযোজ্য।' : 'এখন প্রযোজ্য নয়।'}`);
+  $('dataNote').textContent = tx(
+    'Bus routes, stoppages, operators and fares are unverified. Times and walking distances are estimates. Metro fares are placeholders.',
+    'বাস রুট, স্টপেজ, কোম্পানি ও ভাড়া যাচাই হয়নি। সময়, হাঁটার দূরত্ব আনুমানিক। মেট্রো ভাড়া অস্থায়ী।');
+}
+
+function initMap() {
+  if (!window.L) return;
+  map = L.map('map').setView([23.77, 90.39], 12);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap contributors' }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+
+$('lang').onclick = () => { S.lang = S.lang === 'en' ? 'bn' : 'en'; renderTop(); browse(); results(); };
+$('stu').onclick = () => { S.stu = !S.stu; renderTop(); browse(); results(); };
+$('swap').onclick = () => {
+  [S.from, S.to] = [S.to, S.from];
+  [$('fromIn').value, $('toIn').value] = [$('toIn').value, $('fromIn').value];
+  search();
+};
+$('results').onclick = e => {
+  const c = e.target.closest('[data-i]'); if (!c) return;
+  const j = S.shown[+c.dataset.i];
+  S.sel = +c.dataset.i; results(); draw(j);
+};
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  $('finder').classList.toggle('hidden', b.dataset.tab !== 'finder');
+  $('browse').classList.toggle('hidden', b.dataset.tab !== 'browse');
+  if (map) setTimeout(() => map.invalidateSize(), 50);
+});
+$('q').oninput = browse;
+$('typeF').onchange = browse;
+
+function init(j) {
+  D = j;
+  planner = window.DhakaPlanner.createPlanner(D);
+  P = planner.places;
+  wire($('fromIn'), $('fromDd'), 'from');
+  wire($('toIn'), $('toDd'), 'to');
+  initMap();
+  renderTop(); browse(); results();
+}
+function loadFailed(msg) {
+  $('results').innerHTML = '<div class="panel">' + msg + '</div>';
+}
+if (window.DHAKA_DATA) {
+  init(window.DHAKA_DATA);
+} else if (typeof fetch === 'function') {
+  fetch('data/transit.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(init)
+    .catch(() => loadFailed('Could not load data/transit.json. Open dhaka-transit-standalone.html, which has the data built in, or serve this folder over HTTP, for example: <code>python3 -m http.server</code>'));
+} else {
+  loadFailed('This page needs a browser with fetch, or the standalone build.');
+}
+</script>
+</body>
+</html>

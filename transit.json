@@ -1,0 +1,842 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "currency": "BDT",
+    "detour": 1.25,
+    "status": "DRAFT. Coordinates are approximate (about ±150 m). Operators, stoppage order and distances are illustrative and must be checked against BRTA and Dhaka Nagar Paribahan. MRT fare bands are a placeholder; replace them with DMTCL's official station-to-station matrix.",
+    "dataStatus": "All bus data is unverified. No official route, stop, operator, or fare source has been checked. Status values: approved | observed | unverified. Approved means an official approval source is recorded; observed means field-checked with a recorded date and source."
+  },
+  "rates": {
+    "large": {
+      "label": {
+        "en": "Large diesel bus",
+        "bn": "বড় ডিজেল বাস"
+      },
+      "perKm": 2.42,
+      "minFare": 10,
+      "status": "unverified",
+      "effectiveFrom": null
+    },
+    "mini": {
+      "label": {
+        "en": "Minibus",
+        "bn": "মিনিবাস"
+      },
+      "perKm": 2.32,
+      "minFare": 8,
+      "status": "unverified",
+      "effectiveFrom": null
+    },
+    "cng_bus": {
+      "label": {
+        "en": "CNG bus",
+        "bn": "সিএনজি বাস"
+      },
+      "perKm": 2.15,
+      "minFare": 10,
+      "minFareAssumed": true,
+      "status": "unverified",
+      "effectiveFrom": null
+    }
+  },
+  "student": {
+    "discount": 0.5,
+    "minFare": 5,
+    "minFareAssumed": true,
+    "validHours": "07:00-20:00"
+  },
+  "mrtPassDiscount": 0.1,
+  "metro": {
+    "fareStatus": "UNVERIFIED",
+    "fareSource": "PLACEHOLDER: distance-band table below. Not an official DMTCL station-to-station matrix. Do not treat these values as official.",
+    "checkedOn": "2026-12-05",
+    "officialSourcesAttempted": [
+      {
+        "url": "https://dmtcl.gov.bd/site/notices/98bf563e-5dde-438b-b9d9-4fe38f939cce/Fare-Collection-Guidelines-of-Dhaka-Metro-Rail",
+        "result": "robots.txt unreadable; page not fetched"
+      },
+      {
+        "url": "https://dmtcl.gov.bd/pages/static-pages/6922e089933eb65569e27764",
+        "result": "robots.txt unreadable; page not fetched"
+      },
+      {
+        "url": "https://dmtcl.gov.bd/pages/static-pages/6922e038933eb65569e260f0",
+        "result": "robots.txt unreadable; page not fetched"
+      }
+    ],
+    "thirdPartyReference": {
+      "url": "https://dhakametrorail.org/files/fare-chart.pdf",
+      "useAllowed": "comparison only, not official",
+      "result": "Text layer uses a legacy Bangla font encoding and contains rules only (MRT/Rapid Pass 10% per journey; special-needs 15% per journey). No station-to-station table could be extracted. Karwan Bazar and Kamalapur cannot be confirmed from it."
+    },
+    "operationalStations": "16 stations, Uttara North to Motijheel, per Wikipedia 'List of Dhaka Metro Rail stations' (secondary; not official)",
+    "notOperational": [
+      "Motijheel to Kamalapur extension: BSS (9 Sep 2026) says completion is expected by 31 Dec 2026"
+    ],
+    "unresolved": [
+      "Official station-to-station matrix",
+      "Meaning of asterisks on Karwan Bazar and Mirpur 10 in the secondary list",
+      "Official special-needs concession wording"
+    ]
+  },
+  "mrtFareBands": [
+    {
+      "maxStops": 2,
+      "fare": 20
+    },
+    {
+      "maxStops": 4,
+      "fare": 30
+    },
+    {
+      "maxStops": 6,
+      "fare": 40
+    },
+    {
+      "maxStops": 8,
+      "fare": 50
+    },
+    {
+      "maxStops": 10,
+      "fare": 60
+    },
+    {
+      "maxStops": 12,
+      "fare": 80
+    },
+    {
+      "maxStops": 15,
+      "fare": 100
+    }
+  ],
+  "cngMeter": {
+    "first2km": 40,
+    "perKmAfter": 12,
+    "waitingPerMin": 2
+  },
+  "stations": [
+    {
+      "id": "UN",
+      "en": "Uttara North",
+      "bn": "উত্তরা উত্তর",
+      "lat": 23.8776,
+      "lng": 90.3987
+    },
+    {
+      "id": "UC",
+      "en": "Uttara Center",
+      "bn": "উত্তরা সেন্টার",
+      "lat": 23.8725,
+      "lng": 90.3985
+    },
+    {
+      "id": "US",
+      "en": "Uttara South",
+      "bn": "উত্তরা দক্ষিণ",
+      "lat": 23.8672,
+      "lng": 90.3938
+    },
+    {
+      "id": "PL",
+      "en": "Pallabi",
+      "bn": "পল্লবী",
+      "lat": 23.8272,
+      "lng": 90.366
+    },
+    {
+      "id": "M11",
+      "en": "Mirpur 11",
+      "bn": "মিরপুর-১১",
+      "lat": 23.8187,
+      "lng": 90.3669
+    },
+    {
+      "id": "M10",
+      "en": "Mirpur 10",
+      "bn": "মিরপুর-১০",
+      "lat": 23.8069,
+      "lng": 90.3685
+    },
+    {
+      "id": "KZ",
+      "en": "Kazipara",
+      "bn": "কাজীপাড়া",
+      "lat": 23.7948,
+      "lng": 90.3766
+    },
+    {
+      "id": "SW",
+      "en": "Shewrapara",
+      "bn": "শেওড়াপাড়া",
+      "lat": 23.7922,
+      "lng": 90.3799
+    },
+    {
+      "id": "AG",
+      "en": "Agargaon",
+      "bn": "আগারগাঁও",
+      "lat": 23.7786,
+      "lng": 90.3823
+    },
+    {
+      "id": "BS",
+      "en": "Bijoy Sarani",
+      "bn": "বিজয় সরণি",
+      "lat": 23.7645,
+      "lng": 90.388
+    },
+    {
+      "id": "FG",
+      "en": "Farmgate",
+      "bn": "ফার্মগেট",
+      "lat": 23.7575,
+      "lng": 90.389
+    },
+    {
+      "id": "KBZ",
+      "en": "Karwan Bazar",
+      "bn": "কারওয়ান বাজার",
+      "lat": 23.7513,
+      "lng": 90.3935
+    },
+    {
+      "id": "SB",
+      "en": "Shahbag",
+      "bn": "শাহবাগ",
+      "lat": 23.7389,
+      "lng": 90.3958
+    },
+    {
+      "id": "DU",
+      "en": "Dhaka University",
+      "bn": "ঢাকা বিশ্ববিদ্যালয়",
+      "lat": 23.733,
+      "lng": 90.3968
+    },
+    {
+      "id": "SEC",
+      "en": "Secretariat",
+      "bn": "সচিবালয়",
+      "lat": 23.7304,
+      "lng": 90.4102
+    },
+    {
+      "id": "MJ",
+      "en": "Motijheel",
+      "bn": "মতিঝিল",
+      "lat": 23.733,
+      "lng": 90.4175
+    }
+  ],
+  "stops": [
+    {
+      "id": "B-UT4",
+      "en": "Uttara Sector-4",
+      "bn": "উত্তরা সেক্টর-৪",
+      "lat": 23.8775,
+      "lng": 90.3945,
+      "station": "UC",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-MP1",
+      "en": "Mirpur-1",
+      "bn": "মিরপুর-১",
+      "lat": 23.7948,
+      "lng": 90.354,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-MP10",
+      "en": "Mirpur-10",
+      "bn": "মিরপুর-১০",
+      "lat": 23.8069,
+      "lng": 90.3685,
+      "station": "M10",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-GBT",
+      "en": "Gabtoli",
+      "bn": "গাবতলী",
+      "lat": 23.779,
+      "lng": 90.3496,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-MOH",
+      "en": "Mohammadpur",
+      "bn": "মোহাম্মদপুর",
+      "lat": 23.7588,
+      "lng": 90.3582,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-AGN",
+      "en": "Agargaon",
+      "bn": "আগারগাঁও",
+      "lat": 23.779,
+      "lng": 90.3815,
+      "station": "AG",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-FG",
+      "en": "Farmgate",
+      "bn": "ফার্মগেট",
+      "lat": 23.7575,
+      "lng": 90.389,
+      "station": "FG",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-KBZ",
+      "en": "Karwan Bazar",
+      "bn": "কারওয়ান বাজার",
+      "lat": 23.7513,
+      "lng": 90.3935,
+      "station": "KBZ",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-SB",
+      "en": "Shahbag",
+      "bn": "শাহবাগ",
+      "lat": 23.7389,
+      "lng": 90.3958,
+      "station": "SB",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-DU",
+      "en": "Dhaka University",
+      "bn": "ঢাকা বিশ্ববিদ্যালয়",
+      "lat": 23.733,
+      "lng": 90.3968,
+      "station": "DU",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-MJ",
+      "en": "Motijheel",
+      "bn": "মতিঝিল",
+      "lat": 23.733,
+      "lng": 90.4175,
+      "station": "MJ",
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-SGT",
+      "en": "Sadarghat",
+      "bn": "সদরঘাট",
+      "lat": 23.7098,
+      "lng": 90.4095,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-KMP",
+      "en": "Kamalapur",
+      "bn": "কমলাপুর",
+      "lat": 23.733,
+      "lng": 90.426,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-JTB",
+      "en": "Jatrabari",
+      "bn": "যাত্রাবাড়ী",
+      "lat": 23.7107,
+      "lng": 90.4347,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-BDD",
+      "en": "Badda",
+      "bn": "বাড্ডা",
+      "lat": 23.7805,
+      "lng": 90.426,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-KRG",
+      "en": "Keraniganj",
+      "bn": "কেরানীগঞ্জ",
+      "lat": 23.694,
+      "lng": 90.3505,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    },
+    {
+      "id": "B-AZP",
+      "en": "Azimpur",
+      "bn": "আজিমপুর",
+      "lat": 23.7255,
+      "lng": 90.3861,
+      "status": "unverified",
+      "source": null,
+      "verifiedOn": null
+    }
+  ],
+  "routes": [
+    {
+      "id": "R01",
+      "name": {
+        "en": "Uttara – Motijheel",
+        "bn": "উত্তরা – মতিঝিল"
+      },
+      "type": "large",
+      "operators": [
+        "Shikor",
+        "Victor Classic"
+      ],
+      "stops": [
+        "B-UT4",
+        "B-MP10",
+        "B-AGN",
+        "B-FG",
+        "B-SB",
+        "B-MJ"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R02",
+      "name": {
+        "en": "Mirpur-1 – Sadarghat",
+        "bn": "মিরপুর-১ – সদরঘাট"
+      },
+      "type": "large",
+      "operators": [
+        "Turag",
+        "Projapoti",
+        "Poristhan"
+      ],
+      "stops": [
+        "B-MP1",
+        "B-MP10",
+        "B-FG",
+        "B-SB",
+        "B-MJ",
+        "B-SGT"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R03",
+      "name": {
+        "en": "Gabtoli – Jatrabari",
+        "bn": "গাবতলী – যাত্রাবাড়ী"
+      },
+      "type": "large",
+      "operators": [
+        "Alif",
+        "Labbaik"
+      ],
+      "stops": [
+        "B-GBT",
+        "B-MOH",
+        "B-FG",
+        "B-KBZ",
+        "B-KMP",
+        "B-JTB"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R04",
+      "name": {
+        "en": "Mohammadpur – Motijheel",
+        "bn": "মোহাম্মদপুর – মতিঝিল"
+      },
+      "type": "mini",
+      "operators": [
+        "Thikana",
+        "Bikash"
+      ],
+      "stops": [
+        "B-MOH",
+        "B-FG",
+        "B-SB",
+        "B-MJ"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R05",
+      "name": {
+        "en": "Uttara – Azimpur",
+        "bn": "উত্তরা – আজিমপুর"
+      },
+      "type": "cng_bus",
+      "operators": [
+        "Midline"
+      ],
+      "stops": [
+        "B-UT4",
+        "B-AGN",
+        "B-FG",
+        "B-AZP"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R06",
+      "name": {
+        "en": "Keraniganj – Uttara",
+        "bn": "কেরানীগঞ্জ – উত্তরা"
+      },
+      "type": "large",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stops": [
+        "B-KRG",
+        "B-SGT",
+        "B-MJ",
+        "B-FG",
+        "B-AGN",
+        "B-UT4"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R07",
+      "name": {
+        "en": "Mohammadpur – Badda",
+        "bn": "মোহাম্মদপুর – বাড্ডা"
+      },
+      "type": "large",
+      "operators": [
+        "Raida"
+      ],
+      "stops": [
+        "B-MOH",
+        "B-FG",
+        "B-MJ",
+        "B-KMP",
+        "B-BDD"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R08",
+      "name": {
+        "en": "Mirpur-10 – Shahbag",
+        "bn": "মিরপুর-১০ – শাহবাগ"
+      },
+      "type": "large",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stops": [
+        "B-MP10",
+        "B-AGN",
+        "B-FG",
+        "B-SB"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R09",
+      "name": {
+        "en": "Mirpur-1 – Dhaka University",
+        "bn": "মিরপুর-১ – ঢাকা বিশ্ববিদ্যালয়"
+      },
+      "type": "mini",
+      "operators": [
+        "Labbaik"
+      ],
+      "stops": [
+        "B-MP1",
+        "B-MP10",
+        "B-AGN",
+        "B-DU"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    },
+    {
+      "id": "R10",
+      "name": {
+        "en": "Mirpur-10 – Jatrabari",
+        "bn": "মিরপুর-১০ – যাত্রাবাড়ী"
+      },
+      "type": "large",
+      "operators": [
+        "Bikalpa",
+        "Raida"
+      ],
+      "stops": [
+        "B-MP10",
+        "B-FG",
+        "B-KBZ",
+        "B-KMP",
+        "B-JTB"
+      ],
+      "status": "unverified",
+      "operatorsStatus": "unverified",
+      "source": null,
+      "verifiedOn": null,
+      "direction": {
+        "status": "unverified",
+        "allowed": [
+          "forward",
+          "reverse"
+        ],
+        "note": "Direction not recorded in any source. Both directions are assumed, not verified. Reverse routes are not invented."
+      }
+    }
+  ],
+  "walking": {
+    "maxWalkM": 400,
+    "walkKmh": 4.8,
+    "status": "unverified",
+    "note": "Walking is used only where an explicit connection record exists. Distance = straight-line x meta.detour (estimate). No pedestrian path is verified.",
+    "requiresExplicitConnection": true
+  },
+  "ranking": {
+    "transferPenalty": 6,
+    "walkWeight": 1.5,
+    "fareWeight": 0.1,
+    "status": "assumption",
+    "note": "Ranking weights are product assumptions, not measured. Score = minutes + transferPenalty*transfers + walkWeight*walkMinutes + fareWeight*fareBDT. Lower is better."
+  },
+  "speeds": {
+    "status": "assumption",
+    "note": "Not measured. Replace with observed or published values before relying on any time estimate.",
+    "busKmh": 12,
+    "busBoardMin": 4,
+    "cngKmh": 18,
+    "cngBoardMin": 2,
+    "metroMinPerStation": 2.5,
+    "metroBoardMin": 5
+  },
+  "search": {
+    "status": "assumption",
+    "note": "Search limits, not measured. Journeys beyond these limits are never returned.",
+    "maxRides": 3,
+    "maxWalkLegs": 2,
+    "maxTripWalkM": 800,
+    "maxJourneyMin": 180,
+    "maxExploredPaths": 200000
+  },
+  "connections": [
+    {
+      "id": "C-UT4-UC",
+      "from": "B-UT4",
+      "to": "UC",
+      "type": "walk",
+      "straightLineM": 689,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Walking connection from the stop.station field. Pedestrian access not verified."
+    },
+    {
+      "id": "C-MP10-M10",
+      "from": "B-MP10",
+      "to": "M10",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    },
+    {
+      "id": "C-AGN-AG",
+      "from": "B-AGN",
+      "to": "AG",
+      "type": "walk",
+      "straightLineM": 93,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Walking connection from the stop.station field. Pedestrian access not verified."
+    },
+    {
+      "id": "C-FG-FG",
+      "from": "B-FG",
+      "to": "FG",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    },
+    {
+      "id": "C-KBZ-KBZ",
+      "from": "B-KBZ",
+      "to": "KBZ",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    },
+    {
+      "id": "C-SB-SB",
+      "from": "B-SB",
+      "to": "SB",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    },
+    {
+      "id": "C-DU-DU",
+      "from": "B-DU",
+      "to": "DU",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    },
+    {
+      "id": "C-MJ-MJ",
+      "from": "B-MJ",
+      "to": "MJ",
+      "type": "same-place",
+      "straightLineM": 0,
+      "verification": "unverified",
+      "source": null,
+      "declaredBy": "stop.station field (migrated, Phase 2)",
+      "note": "Same coordinates in the dataset. Co-location not yet verified on site."
+    }
+  ]
+}
