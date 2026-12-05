@@ -1,0 +1,3399 @@
+{
+  "meta": {
+    "datasetVersion": "0.3.0-official-chart-seed",
+    "lastReviewed": "2026-12-05",
+    "coverage": "DNCC + DSCC target; official BRTA fare-chart stoppage seed, not a complete designated-stop register",
+    "warning": "This release adds stop names and stop order transcribed from the BRTA/Dhaka Metro Passenger and Goods Transport Committee route-wise fare charts updated 23 Apr 2026. Those charts are official route-fare evidence, but do not constitute a complete, current DNCC/DSCC designated physical bus-stop register. Three complete route sequences (A-78, A-380, A-459) are transcribed as published; A-40 stop names are retained as chart evidence only because the printed stop table ends at Basila while the route title and total distance indicate Ghatarchar; operating status, operator allocation, physical stop designation and exact DNCC/DSCC polygon inclusion still require authority confirmation. Stops without coordinates remain searchable but are excluded from map geometry and coordinate-based walking transfers. Legacy routes remain seed_unverified.",
+    "sources": [
+      {
+        "id": "gazette-2026-09-22",
+        "title": "Bangladesh Gazette: BRTA diesel bus/minibus fare notification, effective 22 Sep 2026",
+        "url": "https://www.dpp.gov.bd/upload_file/gazettes/63325_53823.pdf",
+        "verifiedFields": [
+          "dieselFareRates",
+          "minimumFares"
+        ]
+      },
+      {
+        "id": "dmtcl-faq",
+        "title": "DMTCL MRT Line-6 FAQ: 10% MRT Pass discount",
+        "url": "https://dmtcl.gov.bd/pages/static-pages/6922e089933eb65569e27764",
+        "verifiedFields": [
+          "metroPassDiscount"
+        ]
+      },
+      {
+        "id": "metro-fare-chart",
+        "title": "MRT Line-6 fare chart (published chart; validate current station set before release)",
+        "url": "https://dhakametrorail.org/files/fare-chart.pdf",
+        "verifiedFields": [
+          "baseFareChart"
+        ]
+      },
+      {
+        "id": "student-policy-2024",
+        "title": "Dhaka bus student half-fare announcement, 6am-midnight, 7 days, valid ID/uniform",
+        "url": "https://www.dhakatribune.com/bangladesh/dhaka/359417/half-fare-for-students-on-dhaka-buse-now-available",
+        "verifiedFields": [
+          "studentWindow",
+          "studentEligibility"
+        ]
+      },
+      {
+        "id": "bus-directory",
+        "title": "Community bus route directory (secondary source; verify each entry)",
+        "url": "https://busvara.talukdaracademy.com.bd/",
+        "verifiedFields": []
+      },
+      {
+        "id": "metro-chart-2026",
+        "title": "Full MRT Line-6 station-pair fare chart, checked 28 Oct 2026 against DMTCL/DTCA references",
+        "url": "https://metropoth.com/blog/dhaka-metro-rail-fare-chart",
+        "verifiedFields": [
+          "metroFareMatrix"
+        ]
+      },
+      {
+        "id": "dtca-franchise-nov-2026",
+        "title": "BSS: Franchise-based bus service launched in Dhaka, 1 November 2026",
+        "url": "https://www.bssnews.net/others/440799",
+        "verifiedFields": [
+          "franchisePilotLaunch",
+          "sixRoutePilotContext"
+        ]
+      },
+      {
+        "id": "franchise-routes-nov-2026",
+        "title": "The Business Standard: Dhaka bus franchise route pilot and six initial corridors, November 2026",
+        "url": "https://www.tbsnews.net/bangladesh/transport/new-bus-franchise-starts-dhaka-streets-will-old-disorders-disappear-1589896",
+        "verifiedFields": [
+          "reportedCorridorEndpoints",
+          "reportedRouteRationalisation"
+        ]
+      },
+      {
+        "id": "dtca-operational-routes-jul-2026",
+        "title": "BSS: DTCA bus route rationalisation update, 25 July 2026",
+        "url": "https://www.bssnews.net/news/408877",
+        "verifiedFields": [
+          "reportedApprovedAndOperatingRouteCounts"
+        ]
+      },
+      {
+        "id": "hatirjheel-service-disruption-apr-2026",
+        "title": "The Daily Star: Hatirjheel water taxi service disruptions, 7 April 2026",
+        "url": "https://www.thedailystar.net/news/bangladesh/news/fuel-crisis-threatens-water-taxi-shutdown-4145321",
+        "verifiedFields": [
+          "reportedServiceDisruption",
+          "reportedJettyCorridors"
+        ]
+      },
+      {
+        "id": "brta-dhaka-metro-fare-charts-2026-04-23",
+        "title": "BRTA / Dhaka Metro Passenger and Goods Transport Committee: route-wise Dhaka Metro bus fare charts, updated 23 April 2026 (official scanned PDF)",
+        "url": "https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-brta/2026/3/ffa4f3a5-f2e8-4af9-831b-b3d848cadf12.pdf",
+        "verifiedFields": [
+          "routeChartStopNames",
+          "routeChartStopOrder",
+          "routeChartOriginDistanceKm",
+          "routeChartRouteDistanceKm"
+        ],
+        "limitations": "A fare-chart stoppage is evidence that the location appears in an official route-wise fare chart; it is not, by itself, proof that a physical designated bus bay/stop exists today or that the route remains operational. This April 2026 chart predates the September 2026 diesel fare revision; use the September Gazette for current fare rates."
+      }
+    ],
+    "coverageBoundary": {
+      "requested": "DNCC + DSCC",
+      "status": "partial_authority_evidence",
+      "note": "Stops on route charts may be located near or beyond city boundaries; only city-core candidates are loaded. Boundary membership must be checked against official DNCC/DSCC boundary GIS before publishing as strictly in-scope."
+    },
+    "officialStopInventory": {
+      "count": 73,
+      "status": "partial_official_route_fare_chart_inventory",
+      "authorityRegisterObtained": false,
+      "physicalStopDesignationVerified": false,
+      "coordinatesComplete": false,
+      "nextRequiredDocuments": [
+        "Current BRTA route-permit register for Dhaka Metro Passenger and Goods Transport Committee routes",
+        "DTCA/DNCC/DSCC designated physical bus-stop register with stop IDs and coordinates",
+        "Latest route-permit amendments/cancellations and route operation status"
+      ],
+      "completeOfficialRouteSequences": 3,
+      "partialRouteChartEvidence": [
+        "A-40"
+      ]
+    }
+  },
+  "fareRules": {
+    "currency": "BDT",
+    "bus": {
+      "dieselLargePerKm": 2.7,
+      "dieselMinibusPerKm": 2.6,
+      "minimumLarge": 10,
+      "minimumMinibus": 8,
+      "rounding": "ceil_to_whole_taka",
+      "effectiveFrom": "2026-09-22",
+      "scope": "Dhaka/Chattogram metropolitan diesel buses and minibuses; gas-powered buses/minibuses excluded from this rate by Gazette",
+      "gasPoweredRate": null
+    },
+    "student": {
+      "discount": 0.5,
+      "start": "06:00",
+      "end": "24:00",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "requiresValidIdOrUniform": true,
+      "note": "Based on Dhaka Road Transport Owners Association announcement; show eligibility caveat and verify current government/association circular before relying on it."
+    },
+    "metro": {
+      "passDiscount": 0.1,
+      "studentHalfFare": false,
+      "note": "MRT Pass/Rapid Pass discount is 10%; no student half-fare assumed."
+    },
+    "cng": {
+      "firstKmIncluded": 2,
+      "firstFare": 40,
+      "perAdditionalKm": 12,
+      "waitingPerMinute": 2,
+      "note": "Reference tariff supplied in initial brief; validate current BRTA/DMP notification before treating as official."
+    }
+  },
+  "stops": [
+    {
+      "id": "uttara-north",
+      "en": "Uttara North",
+      "bn": "উত্তরা উত্তর",
+      "lat": 23.8759,
+      "lng": 90.3795,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "uttara-center",
+      "en": "Uttara Center",
+      "bn": "উত্তরা সেন্টার",
+      "lat": 23.8672,
+      "lng": 90.3788,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "uttara-south",
+      "en": "Uttara South",
+      "bn": "উত্তরা দক্ষিণ",
+      "lat": 23.8581,
+      "lng": 90.379,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "airport",
+      "en": "Airport",
+      "bn": "বিমানবন্দর",
+      "lat": 23.8513,
+      "lng": 90.4057,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "housebuilding",
+      "en": "House Building",
+      "bn": "হাউস বিল্ডিং",
+      "lat": 23.8678,
+      "lng": 90.4001,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "abdullahpur",
+      "en": "Abdullahpur",
+      "bn": "আব্দুল্লাহপুর",
+      "lat": 23.875,
+      "lng": 90.3982,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "pallabi",
+      "en": "Pallabi",
+      "bn": "পল্লবী",
+      "lat": 23.8254,
+      "lng": 90.3638,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "mirpur-11",
+      "en": "Mirpur 11",
+      "bn": "মিরপুর ১১",
+      "lat": 23.8148,
+      "lng": 90.3654,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "mirpur-10",
+      "en": "Mirpur 10",
+      "bn": "মিরপুর ১০",
+      "lat": 23.8067,
+      "lng": 90.3687,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "kazipara",
+      "en": "Kazipara",
+      "bn": "কাজীপাড়া",
+      "lat": 23.8084,
+      "lng": 90.374,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "shewrapara",
+      "en": "Shewrapara",
+      "bn": "শেওড়াপাড়া",
+      "lat": 23.7935,
+      "lng": 90.3757,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "agargaon",
+      "en": "Agargaon",
+      "bn": "আগারগাঁও",
+      "lat": 23.7776,
+      "lng": 90.3797,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "bijoy-sarani",
+      "en": "Bijoy Sarani",
+      "bn": "বিজয় সরণি",
+      "lat": 23.7652,
+      "lng": 90.3872,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "farmgate",
+      "en": "Farmgate",
+      "bn": "ফার্মগেট",
+      "lat": 23.7578,
+      "lng": 90.389,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "karwan-bazar",
+      "en": "Karwan Bazar",
+      "bn": "কারওয়ান বাজার",
+      "lat": 23.7508,
+      "lng": 90.391,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "shahbagh",
+      "en": "Shahbagh",
+      "bn": "শাহবাগ",
+      "lat": 23.7389,
+      "lng": 90.3956,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "dhaka-university",
+      "en": "Dhaka University",
+      "bn": "ঢাকা বিশ্ববিদ্যালয়",
+      "lat": 23.733,
+      "lng": 90.399,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "secretariat",
+      "en": "Bangladesh Secretariat",
+      "bn": "বাংলাদেশ সচিবালয়",
+      "lat": 23.7287,
+      "lng": 90.4005,
+      "type": [
+        "metro",
+        "bus"
+      ]
+    },
+    {
+      "id": "motijheel",
+      "en": "Motijheel",
+      "bn": "মতিঝিল",
+      "lat": 23.7333,
+      "lng": 90.4172,
+      "type": [
+        "metro",
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "sadarghat",
+      "en": "Sadarghat",
+      "bn": "সদরঘাট",
+      "lat": 23.72,
+      "lng": 90.41,
+      "type": [
+        "bus",
+        "water"
+      ]
+    },
+    {
+      "id": "gulistan",
+      "en": "Gulistan",
+      "bn": "গুলিস্তান",
+      "lat": 23.7235,
+      "lng": 90.41,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "jatrabari",
+      "en": "Jatrabari",
+      "bn": "যাত্রাবাড়ী",
+      "lat": 23.7104,
+      "lng": 90.435,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "gabtoli",
+      "en": "Gabtoli",
+      "bn": "গাবতলী",
+      "lat": 23.783,
+      "lng": 90.344,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "mohammadpur",
+      "en": "Mohammadpur",
+      "bn": "মোহাম্মদপুর",
+      "lat": 23.7639,
+      "lng": 90.358,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "shyamoli",
+      "en": "Shyamoli",
+      "bn": "শ্যামলী",
+      "lat": 23.7755,
+      "lng": 90.365,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "kolyanpur",
+      "en": "Kallyanpur",
+      "bn": "কল্যাণপুর",
+      "lat": 23.7787,
+      "lng": 90.3575,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "technical",
+      "en": "Technical",
+      "bn": "টেকনিক্যাল",
+      "lat": 23.7862,
+      "lng": 90.35,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "kalshi",
+      "en": "Kalshi",
+      "bn": "কালশী",
+      "lat": 23.8295,
+      "lng": 90.379,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "badda",
+      "en": "Badda",
+      "bn": "বাড্ডা",
+      "lat": 23.7805,
+      "lng": 90.425,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "rampura",
+      "en": "Rampura",
+      "bn": "রামপুরা",
+      "lat": 23.7625,
+      "lng": 90.42,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "malibagh",
+      "en": "Malibagh",
+      "bn": "মালিবাগ",
+      "lat": 23.75,
+      "lng": 90.416,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "mouchak",
+      "en": "Mouchak",
+      "bn": "মৌচাক",
+      "lat": 23.746,
+      "lng": 90.412,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "shantinagar",
+      "en": "Shantinagar",
+      "bn": "শান্তিনগর",
+      "lat": 23.741,
+      "lng": 90.414,
+      "type": [
+        "bus"
+      ]
+    },
+    {
+      "id": "azimpur",
+      "en": "Azimpur",
+      "bn": "আজিমপুর",
+      "lat": 23.72,
+      "lng": 90.385,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "new-market",
+      "en": "New Market",
+      "bn": "নিউ মার্কেট",
+      "lat": 23.733,
+      "lng": 90.385,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "dhanmondi-27",
+      "en": "Dhanmondi 27",
+      "bn": "ধানমন্ডি ২৭",
+      "lat": 23.751,
+      "lng": 90.375,
+      "type": [
+        "bus"
+      ]
+    },
+    {
+      "id": "science-lab",
+      "en": "Science Lab",
+      "bn": "সায়েন্স ল্যাব",
+      "lat": 23.74,
+      "lng": 90.384,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "shahjadpur",
+      "en": "Shahjadpur",
+      "bn": "শাহজাদপুর",
+      "lat": 23.793,
+      "lng": 90.425,
+      "type": [
+        "bus"
+      ]
+    },
+    {
+      "id": "natun-bazar",
+      "en": "Natun Bazar",
+      "bn": "নতুন বাজার",
+      "lat": 23.799,
+      "lng": 90.425,
+      "type": [
+        "bus"
+      ]
+    },
+    {
+      "id": "kuril",
+      "en": "Kuril",
+      "bn": "কুড়িল",
+      "lat": 23.829,
+      "lng": 90.418,
+      "type": [
+        "bus"
+      ],
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "listed_in_BRTA_Dhaka_Metro_route_fare_chart_route_not_yet_attributed",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ],
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "coordinateStatus": "approximate_prototype_coordinate_not_authority_verified"
+    },
+    {
+      "id": "rampura-bridge",
+      "en": "Rampura Bridge",
+      "bn": "রামপুরা ব্রিজ",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "staff-quarters",
+      "en": "Staff Quarters",
+      "bn": "স্টাফ কোয়ার্টার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "sultana-kamal-bridge",
+      "en": "Sultana Kamal Bridge",
+      "bn": "সুলতানা কামাল ব্রিজ",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "paltan",
+      "en": "Paltan",
+      "bn": "পল্টন",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "bijoy-nagar",
+      "en": "Bijoy Nagar",
+      "bn": "বিজয় নগর",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "kakrail",
+      "en": "Kakrail",
+      "bn": "কাকরাইল",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "moghbazar",
+      "en": "Moghbazar",
+      "bn": "মগবাজার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "sat-rasta",
+      "en": "Sat Rasta",
+      "bn": "সাতরাস্তা",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "mohakhali",
+      "en": "Mohakhali",
+      "bn": "মহাখালী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "banani",
+      "en": "Banani",
+      "bn": "বনানী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "sheora",
+      "en": "Sheora",
+      "bn": "শেওড়া",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "khilkhet",
+      "en": "Khilkhet",
+      "bn": "খিলক্ষেত",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "mirpur-1",
+      "en": "Mirpur 1",
+      "bn": "মিরপুর-১",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "mirpur-2",
+      "en": "Mirpur 2",
+      "bn": "মিরপুর-২",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "mirpur-14",
+      "en": "Mirpur 14",
+      "bn": "মিরপুর-১৪",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "shah-ali-mazar",
+      "en": "Shah Ali Mazar",
+      "bn": "শাহআলী মাজার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "diabari",
+      "en": "Diabari",
+      "bn": "দিয়াবাড়ী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "progoti-mor",
+      "en": "Progoti Mor",
+      "bn": "প্রগতি মোড়",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "sheora-bazar",
+      "en": "Sheora Bazar",
+      "bn": "শেওড়া বাজার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "bhaban-tek",
+      "en": "Bhaban Tek",
+      "bn": "ভবানটেক",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "chankharpool",
+      "en": "Chankharpool",
+      "bn": "চানখারপুল",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "signboard",
+      "en": "Signboard",
+      "bn": "সাইনবোর্ড",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "gulistan-hanif-flyover",
+      "en": "Gulistan (Hanif Flyover)",
+      "bn": "গুলিস্তান (হানিফ ফ্লাইওভার)",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "fakirapool",
+      "en": "Fakirapool",
+      "bn": "ফকিরাপুল",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "kamalapur",
+      "en": "Kamalapur",
+      "bn": "কমলাপুর",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "basabo",
+      "en": "Basabo",
+      "bn": "বাসাবো",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "mugda",
+      "en": "Mugda",
+      "bn": "মুগদা",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "dhanmondi-15",
+      "en": "Dhanmondi 15",
+      "bn": "ধানমন্ডি-১৫",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "asad-avenue",
+      "en": "Asad Avenue",
+      "bn": "আসাদ এভিনিউ",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "asad-gate",
+      "en": "Asad Gate",
+      "bn": "আসাদ গেট",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "basila",
+      "en": "Basila",
+      "bn": "বসিলা",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "meradia-bazar",
+      "en": "Meradia Bazar",
+      "bn": "মেরাদিয়া বাজার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "demra-staff-quarters",
+      "en": "Demra Staff Quarters",
+      "bn": "ডেমরা স্টাফ কোয়ার্টার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "khilgaon-railgate",
+      "en": "Khilgaon Railgate",
+      "bn": "খিলগাঁও রেলগেট",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "khilgaon-electricity-hospital",
+      "en": "Khilgaon Electricity Hospital",
+      "bn": "খিলগাঁও বিদ্যুৎ হাসপাতাল",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "manikdi-ecb-mor",
+      "en": "Manikdi (ECB Mor)",
+      "bn": "মানিকদি (ইসিবি মোড়)",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "shishu-mela",
+      "en": "Shishu Mela",
+      "bn": "শিশুমেলা",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "college-gate",
+      "en": "College Gate",
+      "bn": "কলেজ গেইট",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "shukrabad",
+      "en": "Shukrabad",
+      "bn": "শুক্রাবাদ",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-459"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "banglamotor",
+      "en": "Banglamotor",
+      "bn": "বাংলামটর",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-78"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "kakoli",
+      "en": "Kakoli",
+      "bn": "কাকলী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "original-10",
+      "en": "Original 10",
+      "bn": "অরিজিনাল দশ",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "purbi",
+      "en": "Purbi",
+      "bn": "পূর্বী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "jinnur-rahman-flyover",
+      "en": "Md Jinnur Rahman Flyover",
+      "bn": "মোঃ জিন্নুর রহমান ফ্লাইওভার",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [],
+          "evidenceType": "appears_in_BRTA_Dhaka_Metro_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "shialbari",
+      "en": "Shialbari",
+      "bn": "শিয়ালবাড়ী",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-380"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    },
+    {
+      "id": "bijoytola",
+      "en": "Bijoytola",
+      "bn": "বিজয়তলা",
+      "lat": null,
+      "lng": null,
+      "type": [
+        "bus"
+      ],
+      "coordinateStatus": "not_geocoded",
+      "administrativeScopeStatus": "DNCC_DSCC_boundary_verification_pending",
+      "officialEvidence": [
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_as_stoppage_in_official_route_fare_chart",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        },
+        {
+          "sourceId": "brta-dhaka-metro-fare-charts-2026-04-23",
+          "routeCodes": [
+            "A-40"
+          ],
+          "evidenceType": "listed_in_chart_stop_table_route_terminal_distance_discrepancy",
+          "designationStatus": "physical_designated_stop_not_independently_verified"
+        }
+      ]
+    }
+  ],
+  "metro": {
+    "line": "MRT Line-6",
+    "stationIds": [
+      "uttara-north",
+      "uttara-center",
+      "uttara-south",
+      "pallabi",
+      "mirpur-11",
+      "mirpur-10",
+      "kazipara",
+      "shewrapara",
+      "agargaon",
+      "bijoy-sarani",
+      "farmgate",
+      "karwan-bazar",
+      "shahbagh",
+      "dhaka-university",
+      "secretariat",
+      "motijheel"
+    ],
+    "matrixMethod": "Full 16 x 16 matrix transcribed from the DTCA fare chart as reproduced in the 28 Oct 2026 reference. Symmetric station pairs; Kamalapur excluded because it is not open as of dataset review. Confirm against latest DMTCL source before production.",
+    "source": "metro-fare-chart-2026",
+    "fareMatrix": [
+      [
+        0,
+        20,
+        20,
+        30,
+        30,
+        40,
+        40,
+        50,
+        60,
+        60,
+        70,
+        80,
+        80,
+        90,
+        90,
+        100
+      ],
+      [
+        20,
+        0,
+        20,
+        20,
+        30,
+        30,
+        40,
+        40,
+        50,
+        60,
+        60,
+        70,
+        80,
+        80,
+        90,
+        90
+      ],
+      [
+        20,
+        20,
+        0,
+        20,
+        20,
+        30,
+        30,
+        40,
+        40,
+        50,
+        60,
+        60,
+        70,
+        70,
+        80,
+        90
+      ],
+      [
+        30,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        30,
+        40,
+        50,
+        50,
+        60,
+        60,
+        70,
+        80
+      ],
+      [
+        30,
+        30,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        40,
+        40,
+        50,
+        50,
+        60,
+        70,
+        70
+      ],
+      [
+        40,
+        30,
+        30,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        30,
+        40,
+        50,
+        50,
+        60,
+        60
+      ],
+      [
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        40,
+        40,
+        50,
+        50,
+        60
+      ],
+      [
+        50,
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        40,
+        40,
+        50,
+        50
+      ],
+      [
+        60,
+        50,
+        40,
+        30,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        30,
+        40,
+        50
+      ],
+      [
+        60,
+        60,
+        50,
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        40,
+        40
+      ],
+      [
+        70,
+        60,
+        60,
+        50,
+        40,
+        30,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30,
+        30
+      ],
+      [
+        80,
+        70,
+        60,
+        50,
+        50,
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20,
+        30
+      ],
+      [
+        80,
+        80,
+        70,
+        60,
+        50,
+        50,
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20,
+        20
+      ],
+      [
+        90,
+        80,
+        70,
+        60,
+        60,
+        50,
+        50,
+        40,
+        30,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20,
+        20
+      ],
+      [
+        90,
+        90,
+        80,
+        70,
+        70,
+        60,
+        50,
+        50,
+        40,
+        40,
+        30,
+        20,
+        20,
+        20,
+        0,
+        20
+      ],
+      [
+        100,
+        90,
+        90,
+        80,
+        70,
+        60,
+        60,
+        50,
+        50,
+        40,
+        30,
+        30,
+        20,
+        20,
+        20,
+        0
+      ]
+    ]
+  },
+  "busRoutes": [
+    {
+      "id": "r01",
+      "name": "Uttara–Motijheel",
+      "nameBn": "উত্তরা–মতিঝিল",
+      "corridor": "Uttara–Motijheel",
+      "operators": [
+        "BRTC",
+        "Turag",
+        "Bikalpa"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "abdullahpur",
+        "airport",
+        "bijoy-sarani",
+        "farmgate",
+        "karwan-bazar",
+        "shahbagh",
+        "motijheel"
+      ],
+      "distanceKm": 22.4,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r02",
+      "name": "Uttara–Sadarghat",
+      "nameBn": "উত্তরা–সদরঘাট",
+      "corridor": "Uttara–Sadarghat",
+      "operators": [
+        "BRTC",
+        "Projapoti"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "abdullahpur",
+        "airport",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "sadarghat"
+      ],
+      "distanceKm": 25.1,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r03",
+      "name": "Mirpur 10–Motijheel",
+      "nameBn": "মিরপুর ১০–মতিঝিল",
+      "corridor": "Mirpur–Motijheel",
+      "operators": [
+        "Shikor",
+        "Victor Classic",
+        "Bikalpa"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "motijheel"
+      ],
+      "distanceKm": 14.8,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r04",
+      "name": "Mirpur 10–Sadarghat",
+      "nameBn": "মিরপুর ১০–সদরঘাট",
+      "corridor": "Mirpur–Sadarghat",
+      "operators": [
+        "Shikor",
+        "Bikalpa"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "agargaon",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "sadarghat"
+      ],
+      "distanceKm": 17.2,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r05",
+      "name": "Mirpur–Kalshi–Badda",
+      "nameBn": "মিরপুর–কালশী–বাড্ডা",
+      "corridor": "Mirpur–Badda",
+      "operators": [
+        "Raida",
+        "Turag"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "pallabi",
+        "kalshi",
+        "kuril",
+        "natun-bazar",
+        "badda"
+      ],
+      "distanceKm": 13.6,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r06",
+      "name": "Gabtoli–Jatrabari",
+      "nameBn": "গাবতলী–যাত্রাবাড়ী",
+      "corridor": "Gabtoli–Jatrabari",
+      "operators": [
+        "BRTC",
+        "Anabil"
+      ],
+      "stopIds": [
+        "gabtoli",
+        "technical",
+        "kolyanpur",
+        "shyamoli",
+        "farmgate",
+        "gulistan",
+        "jatrabari"
+      ],
+      "distanceKm": 20.5,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r07",
+      "name": "Mohammadpur–Motijheel",
+      "nameBn": "মোহাম্মদপুর–মতিঝিল",
+      "corridor": "Mohammadpur–Motijheel",
+      "operators": [
+        "Projapoti",
+        "Bikash"
+      ],
+      "stopIds": [
+        "mohammadpur",
+        "shyamoli",
+        "farmgate",
+        "shahbagh",
+        "motijheel"
+      ],
+      "distanceKm": 13.2,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r08",
+      "name": "Mohammadpur–Badda",
+      "nameBn": "মোহাম্মদপুর–বাড্ডা",
+      "corridor": "Mohammadpur–Badda",
+      "operators": [
+        "Raida",
+        "Midline"
+      ],
+      "stopIds": [
+        "mohammadpur",
+        "dhanmondi-27",
+        "science-lab",
+        "shahbagh",
+        "badda"
+      ],
+      "distanceKm": 12.4,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r09",
+      "name": "Uttara–Azimpur",
+      "nameBn": "উত্তরা–আজিমপুর",
+      "corridor": "Uttara–Azimpur",
+      "operators": [
+        "Alif",
+        "BRTC"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "airport",
+        "farmgate",
+        "shahbagh",
+        "new-market",
+        "azimpur"
+      ],
+      "distanceKm": 23.0,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r10",
+      "name": "Keraniganj–Uttara",
+      "nameBn": "কেরানীগঞ্জ–উত্তরা",
+      "corridor": "Keraniganj–Uttara",
+      "operators": [
+        "Anabil",
+        "Bikash"
+      ],
+      "stopIds": [
+        "sadarghat",
+        "gulistan",
+        "shahbagh",
+        "farmgate",
+        "airport",
+        "uttara-north"
+      ],
+      "distanceKm": 27.5,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r11",
+      "name": "Gabtoli–Motijheel",
+      "nameBn": "গাবতলী–মতিঝিল",
+      "corridor": "Gabtoli–Motijheel",
+      "operators": [
+        "Victor Classic",
+        "Bikalpa"
+      ],
+      "stopIds": [
+        "gabtoli",
+        "technical",
+        "kolyanpur",
+        "shyamoli",
+        "farmgate",
+        "motijheel"
+      ],
+      "distanceKm": 18.9,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r12",
+      "name": "Mirpur–Farmgate",
+      "nameBn": "মিরপুর–ফার্মগেট",
+      "corridor": "Mirpur–Farmgate",
+      "operators": [
+        "Shikor",
+        "Alif"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "farmgate"
+      ],
+      "distanceKm": 8.4,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r13",
+      "name": "Uttara–Farmgate",
+      "nameBn": "উত্তরা–ফার্মগেট",
+      "corridor": "Uttara–Farmgate",
+      "operators": [
+        "Turag",
+        "BRTC"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "abdullahpur",
+        "airport",
+        "bijoy-sarani",
+        "farmgate"
+      ],
+      "distanceKm": 18.3,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r14",
+      "name": "Airport–Sadarghat",
+      "nameBn": "বিমানবন্দর–সদরঘাট",
+      "corridor": "Airport–Sadarghat",
+      "operators": [
+        "BRTC",
+        "Projapoti"
+      ],
+      "stopIds": [
+        "airport",
+        "bijoy-sarani",
+        "farmgate",
+        "shahbagh",
+        "gulistan",
+        "sadarghat"
+      ],
+      "distanceKm": 20.7,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r15",
+      "name": "Mirpur–New Market",
+      "nameBn": "মিরপুর–নিউ মার্কেট",
+      "corridor": "Mirpur–New Market",
+      "operators": [
+        "Alif",
+        "Labbaik"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "agargaon",
+        "farmgate",
+        "science-lab",
+        "new-market"
+      ],
+      "distanceKm": 12.1,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r16",
+      "name": "Badda–Motijheel",
+      "nameBn": "বাড্ডা–মতিঝিল",
+      "corridor": "Badda–Motijheel",
+      "operators": [
+        "Raida",
+        "Thikana"
+      ],
+      "stopIds": [
+        "badda",
+        "rampura",
+        "malibagh",
+        "mouchak",
+        "shantinagar",
+        "motijheel"
+      ],
+      "distanceKm": 10.8,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r17",
+      "name": "Uttara–Badda",
+      "nameBn": "উত্তরা–বাড্ডা",
+      "corridor": "Uttara–Badda",
+      "operators": [
+        "Turag",
+        "Raida"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "airport",
+        "kuril",
+        "natun-bazar",
+        "badda"
+      ],
+      "distanceKm": 16.2,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r18",
+      "name": "Mirpur–Rampura",
+      "nameBn": "মিরপুর–রামপুরা",
+      "corridor": "Mirpur–Rampura",
+      "operators": [
+        "Midline",
+        "Raida"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "agargaon",
+        "farmgate",
+        "malibagh",
+        "rampura"
+      ],
+      "distanceKm": 14.0,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r19",
+      "name": "Gabtoli–Sadarghat",
+      "nameBn": "গাবতলী–সদরঘাট",
+      "corridor": "Gabtoli–Sadarghat",
+      "operators": [
+        "BRTC",
+        "Shikor"
+      ],
+      "stopIds": [
+        "gabtoli",
+        "technical",
+        "shyamoli",
+        "farmgate",
+        "gulistan",
+        "sadarghat"
+      ],
+      "distanceKm": 22.0,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r20",
+      "name": "Mohammadpur–Azimpur",
+      "nameBn": "মোহাম্মদপুর–আজিমপুর",
+      "corridor": "Mohammadpur–Azimpur",
+      "operators": [
+        "Alif",
+        "Projapoti"
+      ],
+      "stopIds": [
+        "mohammadpur",
+        "dhanmondi-27",
+        "science-lab",
+        "new-market",
+        "azimpur"
+      ],
+      "distanceKm": 8.7,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r21",
+      "name": "Green Cluster 21",
+      "nameBn": "গ্রিন ক্লাস্টার ২১",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "gabtoli",
+        "shyamoli",
+        "farmgate",
+        "gulistan",
+        "jatrabari"
+      ],
+      "distanceKm": 19.4,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r22",
+      "name": "Green Cluster 22",
+      "nameBn": "গ্রিন ক্লাস্টার ২২",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "gabtoli",
+        "technical",
+        "farmgate",
+        "shahbagh",
+        "motijheel"
+      ],
+      "distanceKm": 18.7,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r23",
+      "name": "Green Cluster 23",
+      "nameBn": "গ্রিন ক্লাস্টার ২৩",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "mohammadpur",
+        "shyamoli",
+        "farmgate",
+        "gulistan",
+        "jatrabari"
+      ],
+      "distanceKm": 16.8,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r24",
+      "name": "Green Cluster 24",
+      "nameBn": "গ্রিন ক্লাস্টার ২৪",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "airport",
+        "farmgate",
+        "gulistan",
+        "sadarghat"
+      ],
+      "distanceKm": 25.8,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r25",
+      "name": "Green Cluster 25",
+      "nameBn": "গ্রিন ক্লাস্টার ২৫",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "agargaon",
+        "farmgate",
+        "shahbagh",
+        "motijheel"
+      ],
+      "distanceKm": 14.5,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r26",
+      "name": "Green Cluster 26",
+      "nameBn": "গ্রিন ক্লাস্টার ২৬",
+      "corridor": "Dhaka Nagar Paribahan Green Cluster",
+      "operators": [
+        "Dhaka Nagar Paribahan"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "abdullahpur",
+        "airport",
+        "kuril",
+        "natun-bazar",
+        "badda"
+      ],
+      "distanceKm": 18.1,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r27",
+      "name": "Mirpur–Jatrabari",
+      "nameBn": "মিরপুর–যাত্রাবাড়ী",
+      "corridor": "Mirpur–Jatrabari",
+      "operators": [
+        "Anabil",
+        "Victor Classic"
+      ],
+      "stopIds": [
+        "mirpur-10",
+        "agargaon",
+        "farmgate",
+        "gulistan",
+        "jatrabari"
+      ],
+      "distanceKm": 17.9,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r28",
+      "name": "Uttara–Shahbagh",
+      "nameBn": "উত্তরা–শাহবাগ",
+      "corridor": "Uttara–Shahbagh",
+      "operators": [
+        "Turag",
+        "Bikalpa"
+      ],
+      "stopIds": [
+        "uttara-north",
+        "airport",
+        "bijoy-sarani",
+        "farmgate",
+        "shahbagh"
+      ],
+      "distanceKm": 20.1,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r29",
+      "name": "Badda–Azimpur",
+      "nameBn": "বাড্ডা–আজিমপুর",
+      "corridor": "Badda–Azimpur",
+      "operators": [
+        "Thikana",
+        "Labbaik"
+      ],
+      "stopIds": [
+        "badda",
+        "rampura",
+        "malibagh",
+        "shantinagar",
+        "shahbagh",
+        "azimpur"
+      ],
+      "distanceKm": 13.7,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "r30",
+      "name": "Airport–Motijheel",
+      "nameBn": "বিমানবন্দর–মতিঝিল",
+      "corridor": "Airport–Motijheel",
+      "operators": [
+        "BRTC",
+        "Bikash"
+      ],
+      "stopIds": [
+        "airport",
+        "bijoy-sarani",
+        "farmgate",
+        "karwan-bazar",
+        "motijheel"
+      ],
+      "distanceKm": 17.6,
+      "vehicle": "dieselLarge",
+      "confidence": "seed_unverified"
+    },
+    {
+      "id": "brta-a78",
+      "name": "Demra Staff Quarters – Basila (A-78)",
+      "nameBn": "ডেমরা স্টাফ কোয়ার্টার – বসিলা (এ-৭৮)",
+      "corridor": "Demra Staff Quarters – Basila",
+      "operators": [],
+      "stopIds": [
+        "demra-staff-quarters",
+        "meradia-bazar",
+        "rampura",
+        "mouchak",
+        "moghbazar",
+        "banglamotor",
+        "farmgate",
+        "asad-gate",
+        "mohammadpur",
+        "basila"
+      ],
+      "stopDistancesKm": [
+        0.0,
+        8.0,
+        10.8,
+        13.3,
+        14.3,
+        15.5,
+        17.5,
+        19.2,
+        20.5,
+        23.5
+      ],
+      "distanceKm": 23.5,
+      "vehicle": "dieselLarge",
+      "confidence": "official_fare_chart_stop_sequence",
+      "routeCode": "A-78",
+      "sourceIds": [
+        "brta-dhaka-metro-fare-charts-2026-04-23"
+      ],
+      "operatorStatus": "not_published_in_fare_chart",
+      "operationalStatus": "permit_or_live_operation_not_verified",
+      "fareStatus": "calculated_from_current_diesel_rate_not_legacy_chart_fare"
+    },
+    {
+      "id": "brta-a380",
+      "name": "Shialbari – Kamalapur (Pirjangi Mazar) (A-380)",
+      "nameBn": "শিয়ালবাড়ী – কমলাপুর (পীরজঙ্গী মাজার) (এ-৩৮০)",
+      "corridor": "Shialbari – Kamalapur (Pirjangi Mazar)",
+      "operators": [],
+      "stopIds": [
+        "shialbari",
+        "original-10",
+        "purbi",
+        "kalshi",
+        "jinnur-rahman-flyover",
+        "kakoli",
+        "mohakhali",
+        "sat-rasta",
+        "moghbazar",
+        "malibagh",
+        "kakrail",
+        "fakirapool",
+        "kamalapur"
+      ],
+      "stopDistancesKm": [
+        0.0,
+        2.0,
+        3.0,
+        6.3,
+        9.8,
+        11.8,
+        13.6,
+        15.8,
+        17.3,
+        18.3,
+        19.3,
+        20.3,
+        21.3
+      ],
+      "distanceKm": 21.3,
+      "vehicle": "dieselLarge",
+      "confidence": "official_fare_chart_stop_sequence",
+      "routeCode": "A-380",
+      "sourceIds": [
+        "brta-dhaka-metro-fare-charts-2026-04-23"
+      ],
+      "operatorStatus": "not_published_in_fare_chart",
+      "operationalStatus": "permit_or_live_operation_not_verified",
+      "fareStatus": "calculated_from_current_diesel_rate_not_legacy_chart_fare"
+    },
+    {
+      "id": "brta-a459",
+      "name": "Manikdi (ECB Mor) – Azimpur (A-459)",
+      "nameBn": "মানিকদি (ইসিবি মোড়) – আজিমপুর (এ-৪৫৯)",
+      "corridor": "Manikdi (ECB Mor) – Azimpur",
+      "operators": [],
+      "stopIds": [
+        "manikdi-ecb-mor",
+        "kalshi",
+        "mirpur-11",
+        "mirpur-10",
+        "kazipara",
+        "shewrapara",
+        "agargaon",
+        "shishu-mela",
+        "college-gate",
+        "shukrabad",
+        "new-market",
+        "azimpur"
+      ],
+      "stopDistancesKm": [
+        0.0,
+        1.1,
+        3.1,
+        4.2,
+        5.3,
+        6.2,
+        7.8,
+        9.3,
+        9.8,
+        11.9,
+        14.1,
+        15.3
+      ],
+      "distanceKm": 15.3,
+      "vehicle": "dieselLarge",
+      "confidence": "official_fare_chart_stop_sequence",
+      "routeCode": "A-459",
+      "sourceIds": [
+        "brta-dhaka-metro-fare-charts-2026-04-23"
+      ],
+      "operatorStatus": "not_published_in_fare_chart",
+      "operationalStatus": "permit_or_live_operation_not_verified",
+      "fareStatus": "calculated_from_current_diesel_rate_not_legacy_chart_fare"
+    }
+  ],
+  "networkUpdates": {
+    "description": "Reported franchise pilot corridors and water-taxi nodes. These records are not routable because full stop sequences, current timetables and validated geometries are not available in the cited reports.",
+    "franchisePilot": [
+      {
+        "id": "fp01",
+        "name": "Shib Bari – Dhakeshwari Temple",
+        "nameBn": "শিববাড়ি – ঢাকেশ্বরী মন্দির",
+        "origin": "Shib Bari, Gazipur",
+        "destination": "Dhakeshwari Temple, Dhaka",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp02",
+        "name": "Mirpur Zoo – Keraniganj",
+        "nameBn": "মিরপুর চিড়িয়াখানা – কেরানীগঞ্জ",
+        "origin": "Mirpur Zoo",
+        "destination": "Keraniganj",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp03",
+        "name": "Ghatarchar – Demra",
+        "nameBn": "ঘাটারচর – ডেমরা",
+        "origin": "Ghatarchar",
+        "destination": "Demra",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp04",
+        "name": "Ghatarchar – Kanchpur",
+        "nameBn": "ঘাটারচর – কাঁচপুর",
+        "origin": "Ghatarchar",
+        "destination": "Kanchpur",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp05",
+        "name": "Ghatarchar – Uttara",
+        "nameBn": "ঘাটারচর – উত্তরা",
+        "origin": "Ghatarchar",
+        "destination": "Uttara",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp06",
+        "name": "Tongi – Dhakeshwari Temple",
+        "nameBn": "টঙ্গী – ঢাকেশ্বরী মন্দির",
+        "origin": "Tongi",
+        "destination": "Dhakeshwari Temple, Dhaka",
+        "status": "reported_pilot_corridor",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      },
+      {
+        "id": "fp07",
+        "name": "Mirpur 1 – Ansar Camp circular service",
+        "nameBn": "মিরপুর ১ – আনসার ক্যাম্প সার্কুলার",
+        "origin": "Mirpur 1",
+        "destination": "Ansar Camp",
+        "via": [
+          "Kachukhet",
+          "Sainik Club",
+          "Jahangir Gate",
+          "Agargaon"
+        ],
+        "status": "reported_circular_service",
+        "sourceId": "franchise-routes-nov-2026",
+        "operatorAssignment": "not_published_in_source"
+      }
+    ],
+    "hatirjheelWaterTaxi": {
+      "status": "service_disruption_reported_2026_04",
+      "jetties": [
+        "FDC / BFDC",
+        "Rampura Bridge",
+        "Gudaraghat",
+        "Police Plaza"
+      ],
+      "notes": "Reported reductions in trips due to fuel shortage in April 2026. Do not assume regular departures or live service availability.",
+      "sourceId": "hatirjheel-service-disruption-apr-2026"
+    },
+    "reportedOperatorNames": [
+      "VIP",
+      "Bikash",
+      "Dishari",
+      "Tanzil",
+      "Metro Link",
+      "Ramadan Ali Enterprise",
+      "Rajnigandha",
+      "Malancha",
+      "Somoy",
+      "Midline",
+      "Poristhan",
+      "Projapoti"
+    ],
+    "operatorNote": "These names were reported among participating operators in the franchise initiative; the cited report does not map each operator to each corridor."
+  }
+}
